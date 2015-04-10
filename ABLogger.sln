@@ -1,6 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2012
+# Visual Studio 2013
+VisualStudioVersion = 12.0.31101.0
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABLoggerSer", "ABLoggerSer\ABLoggerSer.csproj", "{39E158BA-29D1-4AED-945F-97572DCFD2D3}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABLoggerManager", "ABLoggerManager\ABLoggerManager.csproj", "{0327C364-7EAE-473F-8F1A-A6F44F47342F}"
