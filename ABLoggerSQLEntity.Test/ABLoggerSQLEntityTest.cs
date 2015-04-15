@@ -90,8 +90,8 @@ namespace AB.Logger.Test
                 context.SaveChanges();
             }
             catch { }
-            loggersqlentity.LogEntities(context, entitesToLog.ToArray());
-            loggersqlentity.UpdateText(
+           loggersqlentity.LogEntities(context, entitesToLog.ToArray());
+           loggersqlentity.UpdateText(
                 loggersqlentity.GetLogs(
                     ABLoggerSQLEntityFrameworkHelper.GetEntityEntryTableName<posts>(context, _posts),
                     ABLoggerSQLEntity.SerializeWhereId(ABLoggerSQLEntityFrameworkHelper.GetEntityEntryKeyPairs<posts>(context, _posts))

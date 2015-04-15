@@ -74,6 +74,7 @@ namespace AB.Logger
         /// Initialize the SQL Logger
         /// </summary>
         /// <param name="mongoConnectionString"></param>
+        #pragma warning disable
         public ABLoggerSQL(string mongoConnectionString)
         {
             try
@@ -191,23 +192,23 @@ namespace AB.Logger
 
             try
             {
-                BsonDocument log = new BsonDocument();
-                log.Add("loggersql_application", application);
-                log.Add("loggersql_module", module);
-                log.Add("loggersql_sqlaction", sqlaction.ToString());
-                log.Add("loggersql_database",  database);
-                log.Add("loggersql_table", table);
-                log.Add("loggersql_whereid", whereid);
-                log.Add("loggersql_freezequery", freezequery);
-                log.Add("loggersql_query", query);
-                log.Add("loggersql_freezeentity", freezeentity);
-                log.Add("loggersql_text", text);
-                log.Add("loggersql_username", username);
-                log.Add("loggersql_datetime", DateTime.UtcNow);
-                log.Add("loggersql_expirationdate", expirationdate);
+                LoggerSQL log = new LoggerSQL();
+                log.loggersql_application = application;
+                log.loggersql_module = module;
+                log.loggersql_sqlaction = sqlaction.ToString();
+                log.loggersql_database = database;
+                log.loggersql_table = table;
+                log.loggersql_whereid = whereid;
+                log.loggersql_freezequery = freezequery;
+                log.loggersql_query = query;
+                log.loggersql_freezeentity = freezeentity;
+                log.loggersql_text = text;
+                log.loggersql_username = username;
+                log.loggersql_datetime = DateTime.UtcNow;
+                log.loggersql_expirationdate = expirationdate;
                 _loggerSQL.Save(log);
 
-                ret = log["_id"].ToString();
+                ret = log._id.ToString();
             }
             catch { }
 

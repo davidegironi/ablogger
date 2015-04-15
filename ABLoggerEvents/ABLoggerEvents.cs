@@ -68,6 +68,7 @@ namespace AB.Logger
         /// Initialize the Event Logger
         /// </summary>
         /// <param name="mongoConnectionString"></param>
+        #pragma warning disable
         public ABLoggerEvents(string mongoConnectionString)
         {
             try
@@ -157,18 +158,18 @@ namespace AB.Logger
             
             try
             {
-                BsonDocument log = new BsonDocument();
-                log.Add("loggerevents_application", application);
-                log.Add("loggerevents_module", module);
-                log.Add("loggerevents_event", eventname);
-                log.Add("loggerevents_level", level.ToString());
-                log.Add("loggerevents_text", text);
-                log.Add("loggerevents_username", username);
-                log.Add("loggerevents_datetime", DateTime.UtcNow);
-                log.Add("loggerevents_expirationdate", expirationdate);
+                LoggerEvents log = new LoggerEvents();
+                log.loggerevents_application = application;
+                log.loggerevents_module = module;
+                log.loggerevents_event = eventname;
+                log.loggerevents_level = level.ToString();
+                log.loggerevents_text = text;
+                log.loggerevents_username = username;
+                log.loggerevents_datetime = DateTime.UtcNow;
+                log.loggerevents_expirationdate = expirationdate;
                 _loggerEvents.Save(log);
 
-                ret = log["_id"].ToString();
+                ret = log._id.ToString();
             }
             catch { }
 

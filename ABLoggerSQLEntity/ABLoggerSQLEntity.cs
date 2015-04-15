@@ -152,12 +152,11 @@ namespace AB.Logger
             //serialize to string
             try
             {
-                using (var stringWriter = new StringWriter())
+                using (StringWriter stringWriter = new StringWriter())
                 {
-                    JsonWriterSettings bsonWriterSettings = new JsonWriterSettings();
-                    using (BsonWriter bsonWriter = BsonWriter.Create(stringWriter, bsonWriterSettings))
+                    using (JsonWriter jsonWriter = new JsonWriter(stringWriter, JsonWriterSettings.Defaults))
                     {
-                        BsonSerializer.Serialize(bsonWriter, typeof(Dictionary<string, object>), whereid);
+                        BsonSerializer.Serialize(jsonWriter, typeof(Dictionary<string, object>), whereid);
                     }
                     ret = stringWriter.ToString();
                 }
@@ -198,14 +197,13 @@ namespace AB.Logger
             try
             {
                 //serialize the object, ignore any loop if exists
-                using (var stringWriter = new StringWriter())
+                using (StringWriter stringWriter = new StringWriter())
                 {
-                    JsonWriterSettings bsonWriterSettings = new JsonWriterSettings();
-                    using (BsonWriter bsonWriter = BsonWriter.Create(stringWriter, bsonWriterSettings))
+                    using (JsonWriter jsonWriter = new JsonWriter(stringWriter, JsonWriterSettings.Defaults))
                     {
-                        BsonSerializer.Serialize(bsonWriter, typeof(Dictionary<string, object>), freezeEntity);
+                        BsonSerializer.Serialize(jsonWriter, typeof(Dictionary<string, object>), freezeEntity);
                     }
-                    ret = stringWriter.ToString();
+                        ret = stringWriter.ToString();
                 }
             }
             catch { }
