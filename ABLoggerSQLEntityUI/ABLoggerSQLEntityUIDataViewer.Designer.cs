@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel1 = new System.Windows.Forms.Panel();
             this.button_clearAllSorting = new System.Windows.Forms.Button();
             this.button_clearAllFilters = new System.Windows.Forms.Button();
@@ -82,33 +83,42 @@
             // 
             this.dataGridView_columns.AllowUserToAddRows = false;
             this.dataGridView_columns.AllowUserToDeleteRows = false;
-            this.dataGridView_columns.AllowUserToResizeColumns = false;
             this.dataGridView_columns.AllowUserToResizeRows = false;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.ControlText;
             this.dataGridView_columns.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dataGridView_columns.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridView_columns.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridView_columns.DefaultCellStyle = dataGridViewCellStyle2;
             this.dataGridView_columns.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView_columns.FilterAndSortEnabled = true;
             this.dataGridView_columns.Location = new System.Drawing.Point(0, 0);
             this.dataGridView_columns.Name = "dataGridView_columns";
             this.dataGridView_columns.ReadOnly = true;
-            this.dataGridView_columns.RowHeadersVisible = false;
-            this.dataGridView_columns.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridView_columns.Size = new System.Drawing.Size(401, 198);
             this.dataGridView_columns.TabIndex = 4;
             this.dataGridView_columns.SortStringChanged += new System.EventHandler(this.dataGridView_columns_SortStringChanged);
             this.dataGridView_columns.FilterStringChanged += new System.EventHandler(this.dataGridView_columns_FilterStringChanged);
             this.dataGridView_columns.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView_columns_CellFormatting);
+            this.dataGridView_columns.SelectionChanged += new System.EventHandler(this.dataGridView_columns_SelectionChanged);
             // 
-            // ABLoggerSQLUIDataViewer
+            // ABLoggerSQLEntityUIDataViewer
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.MinimumSize = new System.Drawing.Size(250, 150);
-            this.Name = "ABLoggerSQLUIDataViewer";
+            this.Name = "ABLoggerSQLEntityUIDataViewer";
             this.Size = new System.Drawing.Size(401, 235);
             this.Load += new System.EventHandler(this.ABLoggerSQLFreezeEntityView_Load);
             this.panel1.ResumeLayout(false);

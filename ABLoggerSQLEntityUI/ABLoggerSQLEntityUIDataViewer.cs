@@ -39,6 +39,7 @@ namespace AB.Logger.UI
         private void ABLoggerSQLFreezeEntityView_Load(object sender, EventArgs e)
         {
             dataGridView_columns.DataSource = bindingSourceColumns;
+            dataGridView_columns.RowHeadersWidth = 25;
         }
         
         /// <summary>
@@ -174,7 +175,7 @@ namespace AB.Logger.UI
                 var keys = new List<string>(items.Keys);
                 foreach (string key in keys)
                 {
-                    string value = items[key].ToString();
+                    string value = (items[key] != null ? items[key].ToString() : "");
                     //try to reparse data
                     if (parseFieldValuesFunc != null)
                     {
@@ -256,7 +257,7 @@ namespace AB.Logger.UI
                         {
                             if (entry.Key == dc.Caption)
                             {
-                                dr[dc] = entry.Value.ToString();
+                                dr[dc] = (entry.Value != null ? entry.Value.ToString() : "");
                             }
                         }
                     }
@@ -316,6 +317,11 @@ namespace AB.Logger.UI
                     }
                 }
             }
+        }
+
+        private void dataGridView_columns_SelectionChanged(object sender, EventArgs e)
+        {
+            this.dataGridView_columns.ClearSelection();
         }
 
     }
