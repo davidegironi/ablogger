@@ -248,7 +248,7 @@ namespace AB.Logger.UI
                     dr["LOG Username"] = i.username.ToString();
                 }
                 dr["LOG SQL Action"] = i.sqlaction.ToString();
-                dr["LOG SQL Datetime"] = i.datetime.ToString();
+                dr["LOG SQL Datetime"] = String.Format("{0:yyyy-MM-dd HH:mm:ss.fff}", i.datetime);
                 if (i.columns != null)
                 {
                     foreach (DataColumn dc in dataTableColumns.Columns)
@@ -321,7 +321,8 @@ namespace AB.Logger.UI
 
         private void dataGridView_columns_SelectionChanged(object sender, EventArgs e)
         {
-            this.dataGridView_columns.ClearSelection();
+            if(!checkBox_selectionenabled.Checked)
+                this.dataGridView_columns.ClearSelection();
         }
 
     }

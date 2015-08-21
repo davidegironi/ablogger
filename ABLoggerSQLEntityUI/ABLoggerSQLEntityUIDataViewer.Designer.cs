@@ -29,8 +29,8 @@
         private void InitializeComponent()
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.checkBox_selectionenabled = new System.Windows.Forms.CheckBox();
             this.button_clearAllSorting = new System.Windows.Forms.Button();
             this.button_clearAllFilters = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
@@ -42,6 +42,7 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.checkBox_selectionenabled);
             this.panel1.Controls.Add(this.button_clearAllSorting);
             this.panel1.Controls.Add(this.button_clearAllFilters);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
@@ -49,6 +50,16 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(401, 37);
             this.panel1.TabIndex = 0;
+            // 
+            // checkBox_selectionenabled
+            // 
+            this.checkBox_selectionenabled.AutoSize = true;
+            this.checkBox_selectionenabled.Location = new System.Drawing.Point(215, 12);
+            this.checkBox_selectionenabled.Name = "checkBox_selectionenabled";
+            this.checkBox_selectionenabled.Size = new System.Drawing.Size(104, 17);
+            this.checkBox_selectionenabled.TabIndex = 4;
+            this.checkBox_selectionenabled.Text = "Enable selection";
+            this.checkBox_selectionenabled.UseVisualStyleBackColor = true;
             // 
             // button_clearAllSorting
             // 
@@ -85,20 +96,9 @@
             this.dataGridView_columns.AllowUserToDeleteRows = false;
             this.dataGridView_columns.AllowUserToResizeRows = false;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.ControlText;
             this.dataGridView_columns.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dataGridView_columns.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridView_columns.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dataGridView_columns.DefaultCellStyle = dataGridViewCellStyle2;
             this.dataGridView_columns.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView_columns.FilterAndSortEnabled = true;
             this.dataGridView_columns.Location = new System.Drawing.Point(0, 0);
@@ -122,6 +122,7 @@
             this.Size = new System.Drawing.Size(401, 235);
             this.Load += new System.EventHandler(this.ABLoggerSQLFreezeEntityView_Load);
             this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView_columns)).EndInit();
             this.ResumeLayout(false);
@@ -135,5 +136,6 @@
         private Zuby.ADGV.AdvancedDataGridView dataGridView_columns;
         private System.Windows.Forms.Button button_clearAllSorting;
         private System.Windows.Forms.Button button_clearAllFilters;
+        private System.Windows.Forms.CheckBox checkBox_selectionenabled;
     }
 }
