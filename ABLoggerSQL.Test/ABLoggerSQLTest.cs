@@ -64,7 +64,34 @@ namespace AB.Logger.Test
 
             Assert.IsFalse(actual);
         }
-        
+
+
+        [Test]
+        public void UpdateSqlAction1()
+        {
+            string whereid = "xx=\"111\"";
+            foreach (LoggerSQL log in loggersql.GetLogs("table01", whereid))
+                loggersql.Remove(log._idstring);
+
+            string id = loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, null);
+
+            foreach (LoggerSQL log in loggersql.GetLogs("table01", whereid))
+            {
+                bool actual = loggersql.UpdateSqlAction(log._idstring, ABLoggerSQL.Action.INSERT);
+                Assert.IsTrue(actual);
+            }
+
+            foreach (LoggerSQL log in loggersql.GetLogs("table01", whereid))
+            {
+                string actual = log.loggersql_sqlaction;
+                Assert.That(actual, Is.EqualTo(ABLoggerSQL.Action.INSERT.ToString()));
+            }
+
+            foreach (LoggerSQL log in loggersql.GetLogs("table01", whereid))
+                loggersql.Remove(log._idstring);
+        }
+
+
         [Test]
         public void UpdateExpirationDate1()
         {

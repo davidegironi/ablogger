@@ -33,7 +33,6 @@ namespace AB.Logger
         /// </summary>
         private MongoCollection<LoggerEvents> _loggerEvents = null;
 
-
         /// <summary>
         /// Get or Set Application name to log
         /// </summary>
@@ -50,9 +49,14 @@ namespace AB.Logger
         public string Username { get; set; }
 
         /// <summary>
-        /// Get or Set ExpidrationDate to log
+        /// Get or Set expiration days for log
         /// </summary>
-        public Nullable<DateTime> ExpirationDate { get; set; }
+        public Nullable<int> ExpirationDays { get; set; }
+
+        /// <summary>
+        /// Default expiration days
+        /// </summary>
+        public const int DefaultExpirationDays = 180;
 
         /// <summary>
         /// Set default properties
@@ -62,6 +66,7 @@ namespace AB.Logger
             Application = null;
             Module = null;
             Username = null;
+            ExpirationDays = DefaultExpirationDays;
         }
 
         /// <summary>
@@ -119,17 +124,17 @@ namespace AB.Logger
         }
 
         /// <summary>
-        /// Initialize the Event Logger, set the default Username, Application, Module and ExpirationDate
+        /// Initialize the Event Logger, set the default Username, Application, Module and ExpirationDays
         /// </summary>
         /// <param name="mongoConnectionString"></param>
         /// <param name="username"></param>
         /// <param name="application"></param>
         /// <param name="module"></param>
-        /// <param name="expirationdate"></param>
-        public ABLoggerEvents(string mongoConnectionString, string username, string application, string module, Nullable<DateTime> expirationdate)
+        /// <param name="expirationdays"></param>
+        public ABLoggerEvents(string mongoConnectionString, string username, string application, string module, Nullable<int> expirationdays)
             : this(mongoConnectionString, username, application, module)
         {
-            ExpirationDate = expirationdate;
+            ExpirationDays = expirationdays;
         }
 
         /// <summary>
@@ -219,7 +224,7 @@ namespace AB.Logger
         }
 
         /// <summary>
-        /// Log an event, using default Username, Application, Module and ExpirationDate
+        /// Log an event, using default Username, Application, Module and ExpirationDays
         /// </summary>
         /// <param name="level"></param>
         /// <param name="eventevent"></param>
@@ -227,7 +232,7 @@ namespace AB.Logger
         /// <returns></returns>
         public string Log(Level level, string eventevent, string text)
         {
-            return Log(level, Username, Application, Module, eventevent, text, ExpirationDate);
+            return Log(level, Username, Application, Module, eventevent, text, (ExpirationDays == null ? (Nullable<DateTime>)null : DateTime.Now.AddDays((int)ExpirationDays)));
         }
 
         /// <summary>

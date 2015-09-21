@@ -123,16 +123,16 @@ namespace AB.Logger
         }
 
         /// <summary>
-        /// Initialize the Entity Logger, set the default Username, Application, Module, Database and ExpirationDate
+        /// Initialize the Entity Logger, set the default Username, Application, Module, Database and ExpirationDays
         /// </summary>
         /// <param name="mongoConnectionString"></param>
         /// <param name="username"></param>
         /// <param name="database"></param>
         /// <param name="application"></param>
         /// <param name="module"></param>
-        /// <param name="expirationdate"></param>
-        public ABLoggerSQLEntity(string mongoConnectionString, string username, string application, string module, string database, Nullable<DateTime> expirationdate)
-            : base(mongoConnectionString, username, application, module, database, expirationdate)
+        /// <param name="expirationdays"></param>
+        public ABLoggerSQLEntity(string mongoConnectionString, string username, string application, string module, string database, Nullable<int> expirationdays)
+            : base(mongoConnectionString, username, application, module, database, expirationdays)
         {
             SetDefaultProperties();
         }
@@ -343,9 +343,9 @@ namespace AB.Logger
         /// <param name="database"></param>
         /// <param name="application"></param>
         /// <param name="module"></param>
-        /// <param name="expirationdate"></param>
         /// <param name="text"></param>
-        public void LogEntities(DbContext context, EntitiesToLogCollection[] entitiesToLog, string username, string database, string application, string module, Nullable<DateTime> expirationdate, string text)
+        /// <param name="expirationdate"></param>
+        public void LogEntities(DbContext context, EntitiesToLogCollection[] entitiesToLog, string username, string database, string application, string module, string text, Nullable<DateTime> expirationdate)
         {
             //log entities
             foreach (EntitiesToLogCollection entityToLog in entitiesToLog)
@@ -372,11 +372,11 @@ namespace AB.Logger
         /// <param name="database"></param>
         /// <param name="application"></param>
         /// <param name="module"></param>
-        /// <param name="expirationdate"></param>
         /// <param name="text"></param>
-        public void LogEntities(DbContext context, EntitiesToLogCollection[] entitiesToLog, string database, string application, string module, Nullable<DateTime> expirationdate, string text)
+        /// <param name="expirationdate"></param>
+        public void LogEntities(DbContext context, EntitiesToLogCollection[] entitiesToLog, string database, string application, string module, string text, Nullable<DateTime> expirationdate)
         {
-            LogEntities(context, entitiesToLog, Username, database, application, module, expirationdate, text);
+            LogEntities(context, entitiesToLog, Username, database, application, module, text, expirationdate);
         }
 
         /// <summary>
@@ -388,9 +388,9 @@ namespace AB.Logger
         /// <param name="module"></param>
         /// <param name="text"></param>
         /// <param name="expirationdate"></param>
-        public void LogEntities(DbContext context, EntitiesToLogCollection[] entitiesToLog, string application, string module, Nullable<DateTime> expirationdate, string text)
+        public void LogEntities(DbContext context, EntitiesToLogCollection[] entitiesToLog, string application, string module, string text, Nullable<DateTime> expirationdate)
         {
-            LogEntities(context, entitiesToLog, Username, Database, application, module, expirationdate, text);
+            LogEntities(context, entitiesToLog, Username, Database, application, module, text, expirationdate);
         }
 
         /// <summary>
@@ -401,9 +401,9 @@ namespace AB.Logger
         /// <param name="module"></param>
         /// <param name="text"></param>
         /// <param name="expirationdate"></param>
-        public void LogEntities(DbContext context, EntitiesToLogCollection[] entitiesToLog, string module, Nullable<DateTime> expirationdate, string text)
+        public void LogEntities(DbContext context, EntitiesToLogCollection[] entitiesToLog, string module, string text, Nullable<DateTime> expirationdate)
         {
-            LogEntities(context, entitiesToLog, Username, Database, Application, module, expirationdate, text);
+            LogEntities(context, entitiesToLog, Username, Database, Application, module, text, expirationdate);
         }
 
         /// <summary>
@@ -413,30 +413,30 @@ namespace AB.Logger
         /// <param name="entitiesToLog"></param>
         /// <param name="text"></param>
         /// <param name="expirationdate"></param>
-        public void LogEntities(DbContext context, EntitiesToLogCollection[] entitiesToLog, Nullable<DateTime> expirationdate, string text)
+        public void LogEntities(DbContext context, EntitiesToLogCollection[] entitiesToLog, string text, Nullable<DateTime> expirationdate)
         {
-            LogEntities(context, entitiesToLog, Username, Database, Application, Module, expirationdate, text);
+            LogEntities(context, entitiesToLog, Username, Database, Application, Module, text, expirationdate);
         }
 
         /// <summary>
-        /// Log all the entities for the context passed, using default Username, Database, Application, Module and ExpirationData
+        /// Log all the entities for the context passed, using default Username, Database, Application, Module and Text
         /// </summary>
         /// <param name="context"></param>
         /// <param name="entitiesToLog"></param>
         /// <param name="expirationdate"></param>
-        public void LogEntities(DbContext context, EntitiesToLogCollection[] entitiesToLog, string text)
+        public void LogEntities(DbContext context, EntitiesToLogCollection[] entitiesToLog, Nullable<DateTime> expirationdate)
         {
-            LogEntities(context, entitiesToLog, Username, Database, Application, Module, ExpirationDate, text);
+            LogEntities(context, entitiesToLog, Username, Database, Application, Module, Text, expirationdate);
         }
 
         /// <summary>
-        /// Log all the entities for the context passed, using default Username, Database, Application and Module, Text and ExpirationData
+        /// Log all the entities for the context passed, using default Username, Database, Application and Module, Text and ExpirationDays
         /// </summary>
         /// <param name="context"></param>
         /// <param name="entitiesToLog"></param>
         public void LogEntities(DbContext context, EntitiesToLogCollection[] entitiesToLog)
         {
-            LogEntities(context, entitiesToLog, Username, Database, Application, Module, ExpirationDate, Text);
+            LogEntities(context, entitiesToLog, Username, Database, Application, Module, Text, (ExpirationDays == null ? (Nullable<DateTime>)null : DateTime.Now.AddDays((int)ExpirationDays)));
         }
 
         /// <summary>

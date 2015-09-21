@@ -26,8 +26,8 @@ namespace AB.Logger.Test
             string application = "ABLoggerSQL.Test";
             string module = "MainModule";
 
-            loggersql = new ABLoggerSQLEntity(ConfigurationManager.AppSettings["loggerSQLConnectionString"], username, application, module, database, DateTime.Now.AddMonths(1));
-            loggersqlentity = new ABLoggerSQLEntity(ConfigurationManager.AppSettings["loggerSQLConnectionString"], username, application, module, database, DateTime.Now.AddMonths(1));
+            loggersql = new ABLoggerSQLEntity(ConfigurationManager.AppSettings["loggerSQLConnectionString"], username, application, module, database, 30);
+            loggersqlentity = new ABLoggerSQLEntity(ConfigurationManager.AppSettings["loggerSQLConnectionString"], username, application, module, database, 30);
 
             context = new tst_abloggertestEntities();
 

@@ -41,17 +41,17 @@ namespace AB.Logger
         }
 
         /// <summary>
-        /// Get or Set ExpirationDate to log
+        /// Get or Set expiration days for log
         /// </summary>
-        public Nullable<DateTime> ExpirationDate
+        public Nullable<int> ExpirationDays
         {
             get
             {
-                return _loggerSQL.ExpirationDate;
+                return _loggerSQL.ExpirationDays;
             }
             set
             {
-                _loggerSQL.ExpirationDate = value;
+                _loggerSQL.ExpirationDays = value;
             }
         }
 

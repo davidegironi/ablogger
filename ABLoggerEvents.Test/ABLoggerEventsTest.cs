@@ -14,7 +14,7 @@ namespace AB.Logger.Test
         
         public ABLoggerEventsTest()
         {
-            loggerevents = new ABLoggerEvents(ConfigurationManager.AppSettings["loggerEventsConnectionString"], "username", "ABLoggerEvents.Test", "MainModule", DateTime.Now.AddMonths(1));
+            loggerevents = new ABLoggerEvents(ConfigurationManager.AppSettings["loggerEventsConnectionString"], "username", "ABLoggerEvents.Test", "MainModule", 30);
         }
 
         [Test]
