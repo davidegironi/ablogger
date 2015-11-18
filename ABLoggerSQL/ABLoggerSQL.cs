@@ -5,17 +5,17 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
 using AB.Logger.Objects;
 using MongoDB.Bson;
 using MongoDB.Driver;
 using MongoDB.Driver.Builders;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
 
 namespace AB.Logger
-{    
+{
     public class ABLoggerSQL
     {
         /// <summary>
@@ -79,7 +79,7 @@ namespace AB.Logger
         /// Initialize the SQL Logger
         /// </summary>
         /// <param name="mongoConnectionString"></param>
-        #pragma warning disable
+#pragma warning disable
         public ABLoggerSQL(string mongoConnectionString)
         {
             try
@@ -106,7 +106,7 @@ namespace AB.Logger
         {
             Username = username;
         }
-        
+
         /// <summary>
         /// Initialize the SQL Logger, set the default Username and Application
         /// </summary>
@@ -241,6 +241,25 @@ namespace AB.Logger
         }
 
         /// <summary>
+        /// Log a database table change, use default Usernamee and ExpirationDays
+        /// </summary>
+        /// <param name="sqlaction"></param>
+        /// <param name="database"></param>
+        /// <param name="application"></param>
+        /// <param name="module"></param>
+        /// <param name="table"></param>
+        /// <param name="whereid"></param>
+        /// <param name="freezequery"></param>
+        /// <param name="query"></param>
+        /// <param name="freezeentity"></param>
+        /// <param name="text"></param>
+        /// <returns></returns>
+        public string Log(Action sqlaction, string database, string application, string module, string table, string whereid, string freezequery, string query, string freezeentity, string text)
+        {
+            return Log(sqlaction, Username, database, application, module, table, whereid, freezequery, query, freezeentity, text, (ExpirationDays == null ? (Nullable<DateTime>)null : DateTime.Now.AddDays((int)ExpirationDays)));
+        }
+
+        /// <summary>
         /// Log a database table change, use default Username and Database
         /// </summary>
         /// <param name="sqlaction"></param>
@@ -260,6 +279,24 @@ namespace AB.Logger
         }
 
         /// <summary>
+        /// Log a database table change, use default Username and Database and ExpirationDays
+        /// </summary>
+        /// <param name="sqlaction"></param>
+        /// <param name="application"></param>
+        /// <param name="module"></param>
+        /// <param name="table"></param>
+        /// <param name="whereid"></param>
+        /// <param name="freezequery"></param>
+        /// <param name="query"></param>
+        /// <param name="freezeentity"></param>
+        /// <param name="text"></param>
+        /// <returns></returns>
+        public string Log(Action sqlaction, string application, string module, string table, string whereid, string freezequery, string query, string freezeentity, string text)
+        {
+            return Log(sqlaction, Username, Database, application, module, table, whereid, freezequery, query, freezeentity, text, (ExpirationDays == null ? (Nullable<DateTime>)null : DateTime.Now.AddDays((int)ExpirationDays)));
+        }
+
+        /// <summary>
         /// Log a database table change, use default Username, Database and Application
         /// </summary>
         /// <param name="sqlaction"></param>
@@ -275,6 +312,23 @@ namespace AB.Logger
         public string Log(Action sqlaction, string module, string table, string whereid, string freezequery, string query, string freezeentity, string text, Nullable<DateTime> expirationdate)
         {
             return Log(sqlaction, Username, Database, Application, module, table, whereid, freezequery, query, freezeentity, text, expirationdate);
+        }
+
+        /// <summary>
+        /// Log a database table change, use default Username, Database and Application and ExpirationDays
+        /// </summary>
+        /// <param name="sqlaction"></param>
+        /// <param name="module"></param>
+        /// <param name="table"></param>
+        /// <param name="whereid"></param>
+        /// <param name="freezequery"></param>
+        /// <param name="query"></param>
+        /// <param name="freezeentity"></param>
+        /// <param name="text"></param>
+        /// <returns></returns>
+        public string Log(Action sqlaction, string module, string table, string whereid, string freezequery, string query, string freezeentity, string text)
+        {
+            return Log(sqlaction, Username, Database, Application, module, table, whereid, freezequery, query, freezeentity, text, (ExpirationDays == null ? (Nullable<DateTime>)null : DateTime.Now.AddDays((int)ExpirationDays)));
         }
 
         /// <summary>
@@ -392,7 +446,7 @@ namespace AB.Logger
                     SortBy = SortBy.Null,
                     Update = Update.Set("loggersql_expirationdate", expirationdate)
                 });
-                
+
                 ret = true;
             }
             catch { }
@@ -440,7 +494,7 @@ namespace AB.Logger
         public IEnumerable<LoggerSQL> GetLogs(Expression<Func<LoggerSQL, bool>> criteria)
         {
             IEnumerable<LoggerSQL> ret = Enumerable.Empty<LoggerSQL>();
-            
+
             if (_loggerSQL == null)
                 return ret;
 
@@ -489,7 +543,7 @@ namespace AB.Logger
         /// <param name="whereid"></param>
         /// <returns></returns>
         public IEnumerable<LoggerSQL> GetLogs(string table, string whereid)
-        { 
+        {
             return GetLogs(Database, table, whereid);
         }
 

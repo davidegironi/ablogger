@@ -5,14 +5,14 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
 using AB.Logger.Objects;
 using MongoDB.Bson;
 using MongoDB.Driver;
 using MongoDB.Driver.Builders;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
 
 namespace AB.Logger
 {
@@ -73,12 +73,12 @@ namespace AB.Logger
         /// Initialize the Event Logger
         /// </summary>
         /// <param name="mongoConnectionString"></param>
-        #pragma warning disable
+#pragma warning disable
         public ABLoggerEvents(string mongoConnectionString)
         {
             try
             {
-                MongoServer loggerevents_server = (new MongoClient(mongoConnectionString)).GetServer();  
+                MongoServer loggerevents_server = (new MongoClient(mongoConnectionString)).GetServer();
                 MongoDatabase loggerevents_database = loggerevents_server.GetDatabase(MongoUrl.Create(mongoConnectionString).DatabaseName);
                 _loggerEvents = loggerevents_database.GetCollection<LoggerEvents>(LoggerEventsCollectionName);
             }
@@ -93,7 +93,7 @@ namespace AB.Logger
         /// <param name="mongoConnectionString"></param>
         /// <param name="username"></param>
         public ABLoggerEvents(string mongoConnectionString, string username)
-            : this(mongoConnectionString) 
+            : this(mongoConnectionString)
         {
             Username = username;
         }
@@ -105,7 +105,7 @@ namespace AB.Logger
         /// <param name="username"></param>
         /// <param name="application"></param>
         public ABLoggerEvents(string mongoConnectionString, string username, string application)
-            : this(mongoConnectionString, username) 
+            : this(mongoConnectionString, username)
         {
             Application = application;
         }
@@ -160,7 +160,7 @@ namespace AB.Logger
                 module != null && module.Trim().CompareTo("") == 0 ||
                 eventname != null && eventname.Trim().CompareTo("") == 0)
                 return ret;
-            
+
             try
             {
                 LoggerEvents log = new LoggerEvents();
@@ -200,6 +200,21 @@ namespace AB.Logger
         /// Log an event, using default Username and Application
         /// </summary>
         /// <param name="level"></param>
+        /// <param name="application"></param>
+        /// <param name="module"></param>
+        /// <param name="eventevent"></param>
+        /// <param name="text"></param>
+        /// <param name="expirationdate"></param>
+        /// <returns></returns>
+        public string Log(Level level, string application, string module, string eventevent, string text, Nullable<DateTime> expirationdate)
+        {
+            return Log(level, Username, application, module, eventevent, text, (ExpirationDays == null ? (Nullable<DateTime>)null : DateTime.Now.AddDays((int)ExpirationDays)));
+        }
+
+        /// <summary>
+        /// Log an event, using default Username and Application
+        /// </summary>
+        /// <param name="level"></param>
         /// <param name="module"></param>
         /// <param name="eventevent"></param>
         /// <param name="text"></param>
@@ -208,6 +223,19 @@ namespace AB.Logger
         public string Log(Level level, string module, string eventevent, string text, Nullable<DateTime> expirationdate)
         {
             return Log(level, Username, Application, module, eventevent, text, expirationdate);
+        }
+
+        /// <summary>
+        /// Log an event, using default Username and Application and ExpirationDays
+        /// </summary>
+        /// <param name="level"></param>
+        /// <param name="module"></param>
+        /// <param name="eventevent"></param>
+        /// <param name="text"></param>
+        /// <returns></returns>
+        public string Log(Level level, string module, string eventevent, string text)
+        {
+            return Log(level, Username, Application, module, eventevent, text, (ExpirationDays == null ? (Nullable<DateTime>)null : DateTime.Now.AddDays((int)ExpirationDays)));
         }
 
         /// <summary>
@@ -243,7 +271,7 @@ namespace AB.Logger
         public IEnumerable<LoggerEvents> GetLogs(Expression<Func<LoggerEvents, bool>> criteria)
         {
             IEnumerable<LoggerEvents> ret = Enumerable.Empty<LoggerEvents>();
-            
+
             if (_loggerEvents == null)
                 return ret;
 
