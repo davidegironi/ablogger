@@ -204,9 +204,8 @@ namespace AB.Logger
         /// <param name="module"></param>
         /// <param name="eventevent"></param>
         /// <param name="text"></param>
-        /// <param name="expirationdate"></param>
         /// <returns></returns>
-        public string Log(Level level, string application, string module, string eventevent, string text, Nullable<DateTime> expirationdate)
+        public string Log(Level level, string application, string module, string eventevent, string text)
         {
             return Log(level, Username, application, module, eventevent, text, (ExpirationDays == null ? (Nullable<DateTime>)null : DateTime.Now.AddDays((int)ExpirationDays)));
         }

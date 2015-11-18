@@ -27,7 +27,7 @@ namespace AB.Logger.Test
 
             sw = Stopwatch.StartNew();
             for (int i = 0; i < 10; i++)
-                _id = eventslogger.Log(ABLoggerEvents.Level.INFO, "events", text, null);
+                _id = eventslogger.Log(ABLoggerEvents.Level.INFO, "events", text, (Nullable<DateTime>)null);
             sw.Stop();
             Console.WriteLine("Log: {0}ms", sw.Elapsed.TotalMilliseconds / 10);
         }

@@ -37,13 +37,13 @@ namespace AB.Logger.Test
 
             sw = Stopwatch.StartNew();
             for (int i = 0; i < 10; i++)
-                _id = sqllogger.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, freezequery, query, freezeentity, text, null);
+                _id = sqllogger.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, freezequery, query, freezeentity, text, (Nullable<DateTime>)null);
             sw.Stop();
             Console.WriteLine("Insert with whereid: {0}ms", sw.Elapsed.TotalMilliseconds / 10);
 
             sw = Stopwatch.StartNew();
             for (int i = 0; i < 10; i++)
-                _id = sqllogger.Log(ABLoggerSQL.Action.UPDATE, "table01", null, freezequery, query, freezeentity, text, null);
+                _id = sqllogger.Log(ABLoggerSQL.Action.UPDATE, "table01", null, freezequery, query, freezeentity, text, (Nullable<DateTime>)null);
             sw.Stop();
             Console.WriteLine("Insert without whereid: {0}ms", sw.Elapsed.TotalMilliseconds / 10);
 
@@ -144,7 +144,7 @@ namespace AB.Logger.Test
                         string whereid = "s=\""+rnd.Next(whereidstats).ToString()+"\"";
                         //select random exipration date for 50% of logs
                         if (rnd.Next(2) == 0)
-                            sqllogger.Log(ABLoggerSQL.Action.UPDATE, table, whereid, RandomString(100), RandomString(10), "", RandomString(50), null);
+                            sqllogger.Log(ABLoggerSQL.Action.UPDATE, table, whereid, RandomString(100), RandomString(10), "", RandomString(50), (Nullable<DateTime>)null);
                         else
                             sqllogger.Log(ABLoggerSQL.Action.UPDATE, table, whereid, RandomString(100), RandomString(10), "", RandomString(50), DateTime.Now.AddDays(-days));
                     }

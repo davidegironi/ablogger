@@ -30,7 +30,7 @@ namespace AB.Logger.Test
         public void LogExpirationDate1()
         {
             loggerevents.Log(ABLoggerEvents.Level.INFO, "Event1", "test text");
-            loggerevents.Log(ABLoggerEvents.Level.INFO, "Event1", "test text", null);
+            loggerevents.Log(ABLoggerEvents.Level.INFO, "Event1", "test text", (Nullable<DateTime>)null);
             loggerevents.Log(ABLoggerEvents.Level.INFO, "Event1", "test text", DateTime.Now.AddMonths(2));
         }
 
@@ -55,7 +55,7 @@ namespace AB.Logger.Test
         [Test]
         public void UpdateExpirationDate1()
         {
-            string id = loggerevents.Log(ABLoggerEvents.Level.INFO, "Event3", "test text", null);
+            string id = loggerevents.Log(ABLoggerEvents.Level.INFO, "Event3", "test text", (Nullable<DateTime>)null);
 
             bool actual = loggerevents.UpdateExpirationDate(id, DateTime.Now);
             Assert.IsTrue(actual);

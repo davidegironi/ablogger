@@ -1,12 +1,12 @@
-﻿using System;
+﻿using AB.Logger.Helpers;
+using AB.Logger.Objects;
+using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
-using AB.Logger.Objects;
-using AB.Logger.Helpers;
-using NUnit.Framework;
 
 namespace AB.Logger.Test
 {
@@ -31,10 +31,10 @@ namespace AB.Logger.Test
         {
             string whereid = "xx=\"111\"";
 
-            foreach(LoggerSQL log in loggersql.GetLogs("table01", whereid))
+            foreach (LoggerSQL log in loggersql.GetLogs("table01", whereid))
                 loggersql.Remove(log._idstring);
 
-            string id = loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, null);
+            string id = loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, (Nullable<DateTime>)null);
 
             Assert.That(id, Is.Not.Empty);
 
@@ -50,7 +50,7 @@ namespace AB.Logger.Test
             foreach (LoggerSQL log in loggersql.GetLogs("table01", whereid))
                 loggersql.Remove(log._idstring);
 
-            string id = loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, null);
+            string id = loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, (Nullable<DateTime>)null);
 
             bool actual = loggersql.Remove(id);
 
@@ -73,7 +73,7 @@ namespace AB.Logger.Test
             foreach (LoggerSQL log in loggersql.GetLogs("table01", whereid))
                 loggersql.Remove(log._idstring);
 
-            string id = loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, null);
+            string id = loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, (Nullable<DateTime>)null);
 
             foreach (LoggerSQL log in loggersql.GetLogs("table01", whereid))
             {
@@ -99,7 +99,7 @@ namespace AB.Logger.Test
             foreach (LoggerSQL log in loggersql.GetLogs("table01", whereid))
                 loggersql.Remove(log._idstring);
 
-            string id = loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, null);
+            string id = loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, (Nullable<DateTime>)null);
 
             DateTime now = DateTime.UtcNow.AddMonths(-1);
             foreach (LoggerSQL log in loggersql.GetLogs("table01", whereid))
@@ -126,7 +126,7 @@ namespace AB.Logger.Test
             foreach (LoggerSQL log in loggersql.GetLogs("table01", whereid))
                 loggersql.Remove(log._idstring);
 
-            string id = loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, "test1", null);
+            string id = loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, "test1", (Nullable<DateTime>)null);
 
             string text = "test2";
             foreach (LoggerSQL log in loggersql.GetLogs("table01", whereid))
@@ -153,8 +153,8 @@ namespace AB.Logger.Test
             IEnumerable<LoggerSQL> loggersqlA = loggersql.GetLogs(r => r.loggersql_whereid == whereid).ToList();
             int loggersqlAc = loggersqlA.Count();
 
-            loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, null);
-            loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, null);
+            loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, (Nullable<DateTime>)null);
+            loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, (Nullable<DateTime>)null);
 
             IEnumerable<LoggerSQL> loggersqlB = loggersql.GetLogs(r => r.loggersql_whereid == whereid).ToList();
             int loggersqlBc = loggersqlB.Count();
@@ -162,7 +162,7 @@ namespace AB.Logger.Test
             Assert.That(loggersqlBc, Is.GreaterThan(0));
 
             Assert.That(loggersqlAc + 2, Is.EqualTo(loggersqlBc));
-        }     
+        }
 
         [Test]
         public void GetLogs2()
@@ -172,8 +172,8 @@ namespace AB.Logger.Test
             IEnumerable<LoggerSQL> loggersqlA = loggersql.GetLogs("table01", whereid).ToList();
             int loggersqlAc = loggersqlA.Count();
 
-            loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, null);
-            loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, null);
+            loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, (Nullable<DateTime>)null);
+            loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, (Nullable<DateTime>)null);
 
             IEnumerable<LoggerSQL> loggersqlB = loggersql.GetLogs("table01", whereid).ToList();
             int loggersqlBc = loggersqlB.Count();
@@ -182,7 +182,7 @@ namespace AB.Logger.Test
 
             Assert.That(loggersqlAc + 2, Is.EqualTo(loggersqlBc));
         }
-                
+
         [Test]
         public void GenerateInsertQuery1()
         {
@@ -217,7 +217,8 @@ namespace AB.Logger.Test
                     }
                 }
             }
-            catch {
+            catch
+            {
                 sqlConnection.Close();
             }
 
