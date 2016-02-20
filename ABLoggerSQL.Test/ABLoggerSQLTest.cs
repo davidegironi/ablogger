@@ -1,5 +1,7 @@
 ﻿using AB.Logger.Helpers;
 using AB.Logger.Objects;
+using MongoDB.Driver;
+using MongoDB.Driver.Builders;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
@@ -14,8 +16,11 @@ namespace AB.Logger.Test
     public class ABLoggerSQLTest
     {
         private ABLoggerSQL loggersql = null;
+        private MongoCollection<LoggerSQL> _loggerSQL = null;
+
         private string database = "tst_abloggertest";
 
+#pragma warning disable
         public ABLoggerSQLTest()
         {
             //build test data
@@ -24,6 +29,10 @@ namespace AB.Logger.Test
             string module = "MainModule";
 
             loggersql = new ABLoggerSQL(ConfigurationManager.AppSettings["loggerSQLConnectionString"], username, application, module, database);
+
+            MongoServer loggerevents_server = (new MongoClient(ConfigurationManager.AppSettings["loggerSQLConnectionString"])).GetServer();
+            MongoDatabase loggerevents_database = loggerevents_server.GetDatabase(MongoUrl.Create(ConfigurationManager.AppSettings["loggerSQLConnectionString"]).DatabaseName);
+            _loggerSQL = loggerevents_database.GetCollection<LoggerSQL>(ABLoggerSQL.LoggerSQLCollectionName);
         }
 
         [Test]
@@ -184,6 +193,46 @@ namespace AB.Logger.Test
         }
 
         [Test]
+        public void Purge_PurgeFull1()
+        {
+            string whereid = "xx=\"111\"";
+
+            _loggerSQL.RemoveAll();
+
+            Assert.That(loggersql.GetLogs(r => r._idstring != null).Count(), Is.EqualTo(0));
+
+            loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, DateTime.Now.AddDays(+30));
+            loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, DateTime.Now.AddDays(+30));
+            //fake all datetime
+            foreach (LoggerSQL log in _loggerSQL.FindAll())
+            {
+                _loggerSQL.FindAndModify(new FindAndModifyArgs()
+                {
+                    Query = Query.EQ("_id", log._id),
+                    SortBy = SortBy.Null,
+                    Update = Update.Set("loggersql_datetime", DateTime.Now.AddDays(-30))
+                });
+            }
+
+            loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, DateTime.Now.AddDays(+30));
+            loggersql.Log(ABLoggerSQL.Action.UPDATE, "table01", whereid, null, null, null, null, DateTime.Now.AddDays(-10));
+
+            Assert.That(_loggerSQL.Count(), Is.EqualTo(4));
+
+            loggersql.Purge();
+
+            Assert.That(_loggerSQL.Count(), Is.EqualTo(3));
+
+            loggersql.PurgeFull(-40);
+
+            Assert.That(_loggerSQL.Count(), Is.EqualTo(3));
+
+            loggersql.PurgeFull(-30);
+
+            Assert.That(_loggerSQL.Count(), Is.EqualTo(1));
+        }
+
+        [Test]
         public void GenerateInsertQuery1()
         {
             SqlConnection sqlConnection = new SqlConnection();
@@ -263,5 +312,6 @@ namespace AB.Logger.Test
 
             Assert.That(insertquery, Is.EqualTo("INSERT INTO [blogs] ([blogs_id],[blogs_title],[blogs_description]) VALUES(" + blogs_id + ",'Blog1','test description')"));
         }
+
     }
 }

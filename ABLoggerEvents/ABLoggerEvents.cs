@@ -364,5 +364,28 @@ namespace AB.Logger
             return ret;
         }
 
+        /// <summary>
+        /// Purge logged records older than days
+        /// Note: use -7 to purge all log older than 7 days
+        /// </summary>
+        public bool PurgeFull(int days)
+        {
+            bool ret = false;
+
+            if (days > 0)
+                return ret;
+
+            try
+            {
+                _loggerEvents.Remove(Query.And(
+                    Query.LT("loggerevents_datetime", DateTime.UtcNow.AddDays(days))
+                    ));
+
+                ret = true;
+            }
+            catch { }
+
+            return ret;
+        }
     }
 }
