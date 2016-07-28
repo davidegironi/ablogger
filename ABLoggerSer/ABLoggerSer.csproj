@@ -35,6 +35,17 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="ABLoggerEvents, Version=1.0.19912.48, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Ext\ABUIGHF\ABLoggerEvents.dll</HintPath>
+    </Reference>
+    <Reference Include="ABLoggerSQL, Version=1.0.19912.48, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Ext\ABUIGHF\ABLoggerSQL.dll</HintPath>
+    </Reference>
+    <Reference Include="ABLoggerSQLEntity">
+      <HintPath>..\packages\Ext\ABUIGHF\ABLoggerSQLEntity.dll</HintPath>
+    </Reference>
     <Reference Include="ABService">
       <HintPath>..\packages\Ext\ABService\ABService.dll</HintPath>
     </Reference>
@@ -81,16 +92,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="packages.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\ABLoggerEvents\ABLoggerEvents.csproj">
-      <Project>{9e2b5c0c-8ce3-4396-a89b-0967da84254d}</Project>
-      <Name>ABLoggerEvents</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\ABLoggerSQL\ABLoggerSQL.csproj">
-      <Project>{4a8935c2-92ec-4dd1-b380-86ed1a18019d}</Project>
-      <Name>ABLoggerSQL</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
