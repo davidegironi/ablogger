@@ -37,6 +37,9 @@
             System.Windows.Forms.Label loggerevents_eventLabel;
             System.Windows.Forms.Label loggerevents_textLabel;
             System.Windows.Forms.Label loggerevents_expirationdateLabel;
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormEventsView));
             this.panel_filters = new System.Windows.Forms.Panel();
             this.textBox_search_application = new System.Windows.Forms.TextBox();
@@ -60,7 +63,7 @@
             this.loggerevents_applicationTextBox = new System.Windows.Forms.TextBox();
             this.panel_actions = new System.Windows.Forms.Panel();
             this.panel_list = new System.Windows.Forms.Panel();
-            this.dataGridView_main = new System.Windows.Forms.DataGridView();
+            this.advancedDataGridView_main = new Zuby.ADGV.AdvancedDataGridView();
             this.loggereventslevelDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.loggereventsapplicationDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.loggereventsmoduleDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -81,7 +84,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.loggerEventsBindingSource)).BeginInit();
             this.panel_actions.SuspendLayout();
             this.panel_list.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView_main)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_main)).BeginInit();
             this.SuspendLayout();
             // 
             // loggerevents_usernameLabel
@@ -371,91 +374,113 @@
             // 
             // panel_list
             // 
-            this.panel_list.Controls.Add(this.dataGridView_main);
+            this.panel_list.Controls.Add(this.advancedDataGridView_main);
             this.panel_list.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel_list.Location = new System.Drawing.Point(0, 91);
             this.panel_list.Name = "panel_list";
             this.panel_list.Size = new System.Drawing.Size(434, 421);
             this.panel_list.TabIndex = 2;
             // 
-            // dataGridView_main
+            // advancedDataGridView_main
             // 
-            this.dataGridView_main.AllowUserToAddRows = false;
-            this.dataGridView_main.AllowUserToDeleteRows = false;
-            this.dataGridView_main.AllowUserToResizeColumns = false;
-            this.dataGridView_main.AllowUserToResizeRows = false;
-            this.dataGridView_main.AutoGenerateColumns = false;
-            this.dataGridView_main.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView_main.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.advancedDataGridView_main.AllowUserToAddRows = false;
+            this.advancedDataGridView_main.AllowUserToDeleteRows = false;
+            this.advancedDataGridView_main.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.advancedDataGridView_main.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.advancedDataGridView_main.AutoGenerateColumns = false;
+            this.advancedDataGridView_main.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.advancedDataGridView_main.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.loggereventslevelDataGridViewTextBoxColumn,
             this.loggereventsapplicationDataGridViewTextBoxColumn,
             this.loggereventsmoduleDataGridViewTextBoxColumn,
             this.loggereventseventDataGridViewTextBoxColumn,
             this.loggereventsusernameDataGridViewTextBoxColumn,
             this.loggereventsdatetimeDataGridViewTextBoxColumn});
-            this.dataGridView_main.DataSource = this.loggerEventsBindingSource;
-            this.dataGridView_main.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataGridView_main.Location = new System.Drawing.Point(0, 0);
-            this.dataGridView_main.MultiSelect = false;
-            this.dataGridView_main.Name = "dataGridView_main";
-            this.dataGridView_main.ReadOnly = true;
-            this.dataGridView_main.RowHeadersVisible = false;
-            this.dataGridView_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView_main.Size = new System.Drawing.Size(434, 421);
-            this.dataGridView_main.TabIndex = 0;
+            this.advancedDataGridView_main.DataSource = this.loggerEventsBindingSource;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.advancedDataGridView_main.DefaultCellStyle = dataGridViewCellStyle3;
+            this.advancedDataGridView_main.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.advancedDataGridView_main.FilterAndSortEnabled = true;
+            this.advancedDataGridView_main.Location = new System.Drawing.Point(0, 0);
+            this.advancedDataGridView_main.MultiSelect = false;
+            this.advancedDataGridView_main.Name = "advancedDataGridView_main";
+            this.advancedDataGridView_main.ReadOnly = true;
+            this.advancedDataGridView_main.RowHeadersVisible = false;
+            this.advancedDataGridView_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.advancedDataGridView_main.Size = new System.Drawing.Size(434, 421);
+            this.advancedDataGridView_main.TabIndex = 8;
+            this.advancedDataGridView_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_main_SortStringChanged);
+            this.advancedDataGridView_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_main_FilterStringChanged);
             // 
             // loggereventslevelDataGridViewTextBoxColumn
             // 
-            this.loggereventslevelDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.loggereventslevelDataGridViewTextBoxColumn.DataPropertyName = "loggerevents_level";
             this.loggereventslevelDataGridViewTextBoxColumn.HeaderText = "Level";
+            this.loggereventslevelDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.loggereventslevelDataGridViewTextBoxColumn.Name = "loggereventslevelDataGridViewTextBoxColumn";
             this.loggereventslevelDataGridViewTextBoxColumn.ReadOnly = true;
+            this.loggereventslevelDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             this.loggereventslevelDataGridViewTextBoxColumn.Width = 60;
             // 
             // loggereventsapplicationDataGridViewTextBoxColumn
             // 
-            this.loggereventsapplicationDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.loggereventsapplicationDataGridViewTextBoxColumn.DataPropertyName = "loggerevents_application";
             this.loggereventsapplicationDataGridViewTextBoxColumn.HeaderText = "Application";
+            this.loggereventsapplicationDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.loggereventsapplicationDataGridViewTextBoxColumn.Name = "loggereventsapplicationDataGridViewTextBoxColumn";
             this.loggereventsapplicationDataGridViewTextBoxColumn.ReadOnly = true;
+            this.loggereventsapplicationDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             this.loggereventsapplicationDataGridViewTextBoxColumn.Width = 70;
             // 
             // loggereventsmoduleDataGridViewTextBoxColumn
             // 
-            this.loggereventsmoduleDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.loggereventsmoduleDataGridViewTextBoxColumn.DataPropertyName = "loggerevents_module";
             this.loggereventsmoduleDataGridViewTextBoxColumn.HeaderText = "Module";
+            this.loggereventsmoduleDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.loggereventsmoduleDataGridViewTextBoxColumn.Name = "loggereventsmoduleDataGridViewTextBoxColumn";
             this.loggereventsmoduleDataGridViewTextBoxColumn.ReadOnly = true;
+            this.loggereventsmoduleDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             this.loggereventsmoduleDataGridViewTextBoxColumn.Width = 70;
             // 
             // loggereventseventDataGridViewTextBoxColumn
             // 
-            this.loggereventseventDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.loggereventseventDataGridViewTextBoxColumn.DataPropertyName = "loggerevents_event";
             this.loggereventseventDataGridViewTextBoxColumn.HeaderText = "Event";
+            this.loggereventseventDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.loggereventseventDataGridViewTextBoxColumn.Name = "loggereventseventDataGridViewTextBoxColumn";
             this.loggereventseventDataGridViewTextBoxColumn.ReadOnly = true;
+            this.loggereventseventDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             this.loggereventseventDataGridViewTextBoxColumn.Width = 60;
             // 
             // loggereventsusernameDataGridViewTextBoxColumn
             // 
-            this.loggereventsusernameDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.loggereventsusernameDataGridViewTextBoxColumn.DataPropertyName = "loggerevents_username";
             this.loggereventsusernameDataGridViewTextBoxColumn.HeaderText = "Username";
+            this.loggereventsusernameDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.loggereventsusernameDataGridViewTextBoxColumn.Name = "loggereventsusernameDataGridViewTextBoxColumn";
             this.loggereventsusernameDataGridViewTextBoxColumn.ReadOnly = true;
+            this.loggereventsusernameDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             this.loggereventsusernameDataGridViewTextBoxColumn.Width = 80;
             // 
             // loggereventsdatetimeDataGridViewTextBoxColumn
             // 
             this.loggereventsdatetimeDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.loggereventsdatetimeDataGridViewTextBoxColumn.DataPropertyName = "loggerevents_datetime";
+            dataGridViewCellStyle2.Format = "G";
+            dataGridViewCellStyle2.NullValue = null;
+            this.loggereventsdatetimeDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle2;
             this.loggereventsdatetimeDataGridViewTextBoxColumn.HeaderText = "Datetime";
+            this.loggereventsdatetimeDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.loggereventsdatetimeDataGridViewTextBoxColumn.Name = "loggereventsdatetimeDataGridViewTextBoxColumn";
             this.loggereventsdatetimeDataGridViewTextBoxColumn.ReadOnly = true;
+            this.loggereventsdatetimeDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             // 
             // FormEventsView
             // 
@@ -479,7 +504,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.loggerEventsBindingSource)).EndInit();
             this.panel_actions.ResumeLayout(false);
             this.panel_list.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView_main)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_main)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -489,7 +514,6 @@
         private System.Windows.Forms.Panel panel_filters;
         private System.Windows.Forms.Panel panel_right;
         private System.Windows.Forms.Panel panel_list;
-        private System.Windows.Forms.DataGridView dataGridView_main;
         private System.Windows.Forms.BindingSource loggerEventsBindingSource;
         private System.Windows.Forms.Button button_load;
         private System.Windows.Forms.DateTimePicker dateTimePicker_search_dateto;
@@ -504,16 +528,17 @@
         private System.Windows.Forms.TextBox loggerevents_levelTextBox;
         private System.Windows.Forms.DateTimePicker loggerevents_datetimeDateTimePicker;
         private System.Windows.Forms.TextBox loggerevents_usernameTextBox;
+        private System.Windows.Forms.Button button_delete;
+        private System.Windows.Forms.DateTimePicker loggerevents_expirationdateDateTimePicker;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Panel panel_actions;
+        private System.Windows.Forms.Panel panel_data;
+        private Zuby.ADGV.AdvancedDataGridView advancedDataGridView_main;
         private System.Windows.Forms.DataGridViewTextBoxColumn loggereventslevelDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn loggereventsapplicationDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn loggereventsmoduleDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn loggereventseventDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn loggereventsusernameDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn loggereventsdatetimeDataGridViewTextBoxColumn;
-        private System.Windows.Forms.Button button_delete;
-        private System.Windows.Forms.DateTimePicker loggerevents_expirationdateDateTimePicker;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Panel panel_actions;
-        private System.Windows.Forms.Panel panel_data;
     }
 }

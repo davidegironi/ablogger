@@ -42,11 +42,14 @@ namespace AB.Logger.Manager
 
         private void FormSQLView_Load(object sender, EventArgs e)
         {
+            //set main sort
+            IsBindingSourceLoading = true;
+            advancedDataGridView_main.SortASC(advancedDataGridView_main.Columns[5]);
+            IsBindingSourceLoading = false;
+
             //set default date
             dateTimePicker_search_datefrom.Value = DateTime.Now.AddDays(-30);
             dateTimePicker_search_dateto.Value = DateTime.Now;
-
-            loggerSQLBindingSource.Sort = "loggersql_datetime  DESC";
         }
 
         private void dateTimePicker_search_datefrom_ValueChanged(object sender, EventArgs e)
@@ -69,6 +72,26 @@ namespace AB.Logger.Manager
                 if ((dateTimePicker_search_dateto.Value - dateTimePicker_search_datefrom.Value).Days > MaxDaysSearch)
                     dateTimePicker_search_datefrom.Value = dateTimePicker_search_dateto.Value.AddDays(MaxDaysSearch - 1);
             }
+        }
+
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
+        {
+            loggerSQLBindingSource.Filter = advancedDataGridView_main.FilterString;
+        }
+
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
+        {
+            loggerSQLBindingSource.Sort = advancedDataGridView_main.SortString;
         }
 
         /// <summary>

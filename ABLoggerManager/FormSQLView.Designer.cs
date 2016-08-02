@@ -42,6 +42,9 @@
             System.Windows.Forms.Label loggersql_whereidLabel;
             System.Windows.Forms.Label loggersql_freezeentityLabel;
             System.Windows.Forms.Label loggersql_expirationdateLabel;
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormSQLView));
             this.panel_filters = new System.Windows.Forms.Panel();
             this.textBox_search_database = new System.Windows.Forms.TextBox();
@@ -72,9 +75,9 @@
             this.loggersql_freezequeryTextBox = new System.Windows.Forms.TextBox();
             this.panel_actions = new System.Windows.Forms.Panel();
             this.panel_list = new System.Windows.Forms.Panel();
-            this.dataGridView_main = new System.Windows.Forms.DataGridView();
+            this.advancedDataGridView_main = new Zuby.ADGV.AdvancedDataGridView();
             this.loggersqlsqlactionDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.loggersqlapplicationDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.loggersqldatabaseDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.loggersqltableDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.loggersqlusernameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -98,7 +101,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.loggerSQLBindingSource)).BeginInit();
             this.panel_actions.SuspendLayout();
             this.panel_list.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView_main)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_main)).BeginInit();
             this.SuspendLayout();
             // 
             // loggersql_usernameLabel
@@ -513,91 +516,113 @@
             // 
             // panel_list
             // 
-            this.panel_list.Controls.Add(this.dataGridView_main);
+            this.panel_list.Controls.Add(this.advancedDataGridView_main);
             this.panel_list.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel_list.Location = new System.Drawing.Point(0, 114);
             this.panel_list.Name = "panel_list";
             this.panel_list.Size = new System.Drawing.Size(434, 398);
             this.panel_list.TabIndex = 2;
             // 
-            // dataGridView_main
+            // advancedDataGridView_main
             // 
-            this.dataGridView_main.AllowUserToAddRows = false;
-            this.dataGridView_main.AllowUserToDeleteRows = false;
-            this.dataGridView_main.AllowUserToResizeColumns = false;
-            this.dataGridView_main.AllowUserToResizeRows = false;
-            this.dataGridView_main.AutoGenerateColumns = false;
-            this.dataGridView_main.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView_main.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.advancedDataGridView_main.AllowUserToAddRows = false;
+            this.advancedDataGridView_main.AllowUserToDeleteRows = false;
+            this.advancedDataGridView_main.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.advancedDataGridView_main.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.advancedDataGridView_main.AutoGenerateColumns = false;
+            this.advancedDataGridView_main.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.advancedDataGridView_main.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.loggersqlsqlactionDataGridViewTextBoxColumn,
-            this.dataGridViewTextBoxColumn1,
+            this.loggersqlapplicationDataGridViewTextBoxColumn,
             this.loggersqldatabaseDataGridViewTextBoxColumn,
             this.loggersqltableDataGridViewTextBoxColumn,
             this.loggersqlusernameDataGridViewTextBoxColumn,
             this.loggersqldatetimeDataGridViewTextBoxColumn});
-            this.dataGridView_main.DataSource = this.loggerSQLBindingSource;
-            this.dataGridView_main.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataGridView_main.Location = new System.Drawing.Point(0, 0);
-            this.dataGridView_main.MultiSelect = false;
-            this.dataGridView_main.Name = "dataGridView_main";
-            this.dataGridView_main.ReadOnly = true;
-            this.dataGridView_main.RowHeadersVisible = false;
-            this.dataGridView_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView_main.Size = new System.Drawing.Size(434, 398);
-            this.dataGridView_main.TabIndex = 1;
+            this.advancedDataGridView_main.DataSource = this.loggerSQLBindingSource;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.advancedDataGridView_main.DefaultCellStyle = dataGridViewCellStyle3;
+            this.advancedDataGridView_main.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.advancedDataGridView_main.FilterAndSortEnabled = true;
+            this.advancedDataGridView_main.Location = new System.Drawing.Point(0, 0);
+            this.advancedDataGridView_main.MultiSelect = false;
+            this.advancedDataGridView_main.Name = "advancedDataGridView_main";
+            this.advancedDataGridView_main.ReadOnly = true;
+            this.advancedDataGridView_main.RowHeadersVisible = false;
+            this.advancedDataGridView_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.advancedDataGridView_main.Size = new System.Drawing.Size(434, 398);
+            this.advancedDataGridView_main.TabIndex = 9;
+            this.advancedDataGridView_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_main_SortStringChanged);
+            this.advancedDataGridView_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_main_FilterStringChanged);
             // 
             // loggersqlsqlactionDataGridViewTextBoxColumn
             // 
-            this.loggersqlsqlactionDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.loggersqlsqlactionDataGridViewTextBoxColumn.DataPropertyName = "loggersql_sqlaction";
             this.loggersqlsqlactionDataGridViewTextBoxColumn.HeaderText = "SQL";
+            this.loggersqlsqlactionDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.loggersqlsqlactionDataGridViewTextBoxColumn.Name = "loggersqlsqlactionDataGridViewTextBoxColumn";
             this.loggersqlsqlactionDataGridViewTextBoxColumn.ReadOnly = true;
+            this.loggersqlsqlactionDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             this.loggersqlsqlactionDataGridViewTextBoxColumn.Width = 60;
             // 
-            // dataGridViewTextBoxColumn1
+            // loggersqlapplicationDataGridViewTextBoxColumn
             // 
-            this.dataGridViewTextBoxColumn1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.dataGridViewTextBoxColumn1.DataPropertyName = "loggersql_application";
-            this.dataGridViewTextBoxColumn1.HeaderText = "Application";
-            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            this.dataGridViewTextBoxColumn1.ReadOnly = true;
-            this.dataGridViewTextBoxColumn1.Width = 80;
+            this.loggersqlapplicationDataGridViewTextBoxColumn.DataPropertyName = "loggersql_application";
+            this.loggersqlapplicationDataGridViewTextBoxColumn.HeaderText = "Application";
+            this.loggersqlapplicationDataGridViewTextBoxColumn.MinimumWidth = 22;
+            this.loggersqlapplicationDataGridViewTextBoxColumn.Name = "loggersqlapplicationDataGridViewTextBoxColumn";
+            this.loggersqlapplicationDataGridViewTextBoxColumn.ReadOnly = true;
+            this.loggersqlapplicationDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
+            this.loggersqlapplicationDataGridViewTextBoxColumn.Width = 70;
             // 
             // loggersqldatabaseDataGridViewTextBoxColumn
             // 
-            this.loggersqldatabaseDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.loggersqldatabaseDataGridViewTextBoxColumn.DataPropertyName = "loggersql_database";
             this.loggersqldatabaseDataGridViewTextBoxColumn.HeaderText = "Database";
+            this.loggersqldatabaseDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.loggersqldatabaseDataGridViewTextBoxColumn.Name = "loggersqldatabaseDataGridViewTextBoxColumn";
             this.loggersqldatabaseDataGridViewTextBoxColumn.ReadOnly = true;
+            this.loggersqldatabaseDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             this.loggersqldatabaseDataGridViewTextBoxColumn.Width = 70;
             // 
             // loggersqltableDataGridViewTextBoxColumn
             // 
-            this.loggersqltableDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.loggersqltableDataGridViewTextBoxColumn.DataPropertyName = "loggersql_table";
             this.loggersqltableDataGridViewTextBoxColumn.HeaderText = "Table";
+            this.loggersqltableDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.loggersqltableDataGridViewTextBoxColumn.Name = "loggersqltableDataGridViewTextBoxColumn";
             this.loggersqltableDataGridViewTextBoxColumn.ReadOnly = true;
+            this.loggersqltableDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             this.loggersqltableDataGridViewTextBoxColumn.Width = 70;
             // 
             // loggersqlusernameDataGridViewTextBoxColumn
             // 
-            this.loggersqlusernameDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.loggersqlusernameDataGridViewTextBoxColumn.DataPropertyName = "loggersql_username";
             this.loggersqlusernameDataGridViewTextBoxColumn.HeaderText = "Username";
+            this.loggersqlusernameDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.loggersqlusernameDataGridViewTextBoxColumn.Name = "loggersqlusernameDataGridViewTextBoxColumn";
             this.loggersqlusernameDataGridViewTextBoxColumn.ReadOnly = true;
+            this.loggersqlusernameDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             this.loggersqlusernameDataGridViewTextBoxColumn.Width = 80;
             // 
             // loggersqldatetimeDataGridViewTextBoxColumn
             // 
             this.loggersqldatetimeDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.loggersqldatetimeDataGridViewTextBoxColumn.DataPropertyName = "loggersql_datetime";
+            dataGridViewCellStyle2.Format = "G";
+            dataGridViewCellStyle2.NullValue = null;
+            this.loggersqldatetimeDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle2;
             this.loggersqldatetimeDataGridViewTextBoxColumn.HeaderText = "Datetime";
+            this.loggersqldatetimeDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.loggersqldatetimeDataGridViewTextBoxColumn.Name = "loggersqldatetimeDataGridViewTextBoxColumn";
             this.loggersqldatetimeDataGridViewTextBoxColumn.ReadOnly = true;
+            this.loggersqldatetimeDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             // 
             // FormSQLView
             // 
@@ -621,7 +646,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.loggerSQLBindingSource)).EndInit();
             this.panel_actions.ResumeLayout(false);
             this.panel_list.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView_main)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_main)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -631,7 +656,6 @@
         private System.Windows.Forms.Panel panel_filters;
         private System.Windows.Forms.Panel panel_right;
         private System.Windows.Forms.Panel panel_list;
-        private System.Windows.Forms.DataGridView dataGridView_main;
         private System.Windows.Forms.TextBox textBox_search_application;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Button button_load;
@@ -653,16 +677,17 @@
         private System.Windows.Forms.TextBox loggersql_whereidTextBox;
         private System.Windows.Forms.TextBox loggersql_sqlactionTextBox;
         private System.Windows.Forms.TextBox loggersql_freezeentityTextBox;
-        private System.Windows.Forms.DataGridViewTextBoxColumn loggersqlsqlactionDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn loggersqldatabaseDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn loggersqltableDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn loggersqlusernameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn loggersqldatetimeDataGridViewTextBoxColumn;
         private System.Windows.Forms.Button button_delete;
         private System.Windows.Forms.DateTimePicker loggersql_expirationdateDateTimePicker;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Panel panel_actions;
         private System.Windows.Forms.Panel panel_data;
+        private Zuby.ADGV.AdvancedDataGridView advancedDataGridView_main;
+        private System.Windows.Forms.DataGridViewTextBoxColumn loggersqlsqlactionDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn loggersqlapplicationDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn loggersqldatabaseDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn loggersqltableDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn loggersqlusernameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn loggersqldatetimeDataGridViewTextBoxColumn;
     }
 }
