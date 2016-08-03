@@ -5,16 +5,15 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Data.Model.Helpers;
+using AB.Logger.Objects;
+using AB.UI.GHF;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
-using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-using AB.Data.Model.Helpers;
-using AB.Logger.Objects;
-using AB.UI.GHF;
 
 namespace AB.Logger.Manager
 {
@@ -39,7 +38,7 @@ namespace AB.Logger.Manager
 
             loggerevents = new ABLoggerEvents(loggerSQLConnectionString);
         }
-        
+
         private void FormEventsView_Load(object sender, EventArgs e)
         {
             //set main sort
@@ -51,7 +50,7 @@ namespace AB.Logger.Manager
             dateTimePicker_search_datefrom.Value = DateTime.Now.AddDays(-30);
             dateTimePicker_search_dateto.Value = DateTime.Now;
         }
-                
+
         private void dateTimePicker_search_datefrom_ValueChanged(object sender, EventArgs e)
         {
             if (dateTimePicker_search_dateto.Value < dateTimePicker_search_datefrom.Value)
@@ -73,39 +72,24 @@ namespace AB.Logger.Manager
                     dateTimePicker_search_datefrom.Value = dateTimePicker_search_dateto.Value.AddDays(MaxDaysSearch - 1);
             }
         }
-
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        
         private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
         {
             loggerEventsBindingSource.Filter = advancedDataGridView_main.FilterString;
         }
-
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        
         private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
         {
             loggerEventsBindingSource.Sort = advancedDataGridView_main.SortString;
         }
-
-        /// <summary>
-        /// Load data
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        
         private void button_load_Click(object sender, EventArgs e)
         {
             IEnumerable<LoggerEvents> loggereventsview = loggerevents.GetLogs(r =>
                         r.loggerevents_datetime >= dateTimePicker_search_datefrom.Value.Date &&
                         r.loggerevents_datetime <= dateTimePicker_search_dateto.Value.Date.AddDays(1).AddMilliseconds(-1)
             ).ToList();
-            
+
             if (textBox_search_application.Text != "")
                 loggereventsview = loggereventsview.Where(r =>
                     r.loggerevents_application.Contains(textBox_search_application.Text));
@@ -120,12 +104,7 @@ namespace AB.Logger.Manager
                 return;
             }
         }
-
-        /// <summary>
-        /// Delete item
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        
         private void button_delete_Click(object sender, EventArgs e)
         {
             string _idstring = null;

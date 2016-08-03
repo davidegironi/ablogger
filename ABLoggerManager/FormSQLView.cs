@@ -5,16 +5,15 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Data.Model.Helpers;
+using AB.Logger.Objects;
+using AB.UI.GHF;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
-using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-using AB.Data.Model.Helpers;
-using AB.Logger.Objects;
-using AB.UI.GHF;
 
 namespace AB.Logger.Manager
 {
@@ -73,12 +72,7 @@ namespace AB.Logger.Manager
                     dateTimePicker_search_datefrom.Value = dateTimePicker_search_dateto.Value.AddDays(MaxDaysSearch - 1);
             }
         }
-
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        
         private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
         {
             loggerSQLBindingSource.Filter = advancedDataGridView_main.FilterString;
@@ -93,12 +87,7 @@ namespace AB.Logger.Manager
         {
             loggerSQLBindingSource.Sort = advancedDataGridView_main.SortString;
         }
-
-        /// <summary>
-        /// Load data
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        
         private void button_load_Click(object sender, EventArgs e)
         {
             IEnumerable<LoggerSQL> loggersqlview = loggersql.GetLogs(r =>
@@ -113,7 +102,7 @@ namespace AB.Logger.Manager
             if (textBox_search_database.Text != "")
                 loggersqlview = loggersqlview.Where(r =>
                     r.loggersql_database.Contains(textBox_search_database.Text));
-            
+
             try
             {
                 //load binding source
@@ -125,12 +114,7 @@ namespace AB.Logger.Manager
                 return;
             }
         }
-
-        /// <summary>
-        /// Delete item
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        
         private void button_delete_Click(object sender, EventArgs e)
         {
             string _idstring = null;
