@@ -19,11 +19,13 @@ namespace AB.Logger.Manager
 {
     public partial class FormEventsView : ABUIGHFForm
     {
-        private const int MaxDaysSearch = 90;
+        private const int MaxDaysSearch = 180;
 
         readonly string loggerSQLConnectionString = "";
 
         private ABLoggerEvents loggerevents = null;
+
+        private bool dateTimePicker_search_skipchange = false;
 
         public FormEventsView()
         {
@@ -53,36 +55,58 @@ namespace AB.Logger.Manager
 
         private void dateTimePicker_search_datefrom_ValueChanged(object sender, EventArgs e)
         {
-            if (dateTimePicker_search_dateto.Value < dateTimePicker_search_datefrom.Value)
-                dateTimePicker_search_datefrom.Value = dateTimePicker_search_dateto.Value.AddDays(-1);
-            else
-            {
-                if ((dateTimePicker_search_dateto.Value - dateTimePicker_search_datefrom.Value).Days > MaxDaysSearch)
-                    dateTimePicker_search_datefrom.Value = dateTimePicker_search_dateto.Value.AddDays(MaxDaysSearch - 1);
-            }
+            if (dateTimePicker_search_datefrom.Focused)
+                return;
+
+            dateTimePicker_search_datefrom_Leave(sender, e);
         }
 
         private void dateTimePicker_search_dateto_ValueChanged(object sender, EventArgs e)
         {
-            if (dateTimePicker_search_dateto.Value < dateTimePicker_search_datefrom.Value)
-                dateTimePicker_search_dateto.Value = dateTimePicker_search_datefrom.Value.AddDays(1);
-            else
-            {
-                if ((dateTimePicker_search_dateto.Value - dateTimePicker_search_datefrom.Value).Days > MaxDaysSearch)
-                    dateTimePicker_search_datefrom.Value = dateTimePicker_search_dateto.Value.AddDays(MaxDaysSearch - 1);
-            }
+            if (dateTimePicker_search_dateto.Focused)
+                return;
+
+            dateTimePicker_search_dateto_Leave(sender, e);
         }
-        
+
+        private void dateTimePicker_search_datefrom_Leave(object sender, EventArgs e)
+        {
+            if (dateTimePicker_search_skipchange)
+                return;
+
+            dateTimePicker_search_skipchange = true;
+            dateTimePicker_search_datefrom.Value = dateTimePicker_search_datefrom.Value.Date;
+            if (dateTimePicker_search_dateto.Value.Date < dateTimePicker_search_datefrom.Value.Date)
+                dateTimePicker_search_dateto.Value = dateTimePicker_search_datefrom.Value.Date.AddDays(1).AddMilliseconds(-1);
+            dateTimePicker_search_skipchange = false;
+            if ((dateTimePicker_search_dateto.Value - dateTimePicker_search_datefrom.Value).TotalDays > MaxDaysSearch)
+                dateTimePicker_search_dateto.Value = dateTimePicker_search_datefrom.Value.Date.AddDays(MaxDaysSearch).Date.AddDays(1).AddMilliseconds(-1);
+        }
+
+        private void dateTimePicker_search_dateto_Leave(object sender, EventArgs e)
+        {
+            if (dateTimePicker_search_skipchange)
+                return;
+
+            dateTimePicker_search_skipchange = true;
+            dateTimePicker_search_dateto.Value = dateTimePicker_search_dateto.Value.Date;
+            if (dateTimePicker_search_dateto.Value.Date < dateTimePicker_search_datefrom.Value.Date)
+                dateTimePicker_search_datefrom.Value = dateTimePicker_search_dateto.Value.Date;
+            dateTimePicker_search_skipchange = false;
+            if ((dateTimePicker_search_dateto.Value - dateTimePicker_search_datefrom.Value).TotalDays > MaxDaysSearch)
+                dateTimePicker_search_datefrom.Value = dateTimePicker_search_dateto.Value.Date.AddDays(-MaxDaysSearch).Date;
+        }
+
         private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
         {
             loggerEventsBindingSource.Filter = advancedDataGridView_main.FilterString;
         }
-        
+
         private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
         {
             loggerEventsBindingSource.Sort = advancedDataGridView_main.SortString;
         }
-        
+
         private void button_load_Click(object sender, EventArgs e)
         {
             IEnumerable<LoggerEvents> loggereventsview = loggerevents.GetLogs(r =>
@@ -104,7 +128,7 @@ namespace AB.Logger.Manager
                 return;
             }
         }
-        
+
         private void button_delete_Click(object sender, EventArgs e)
         {
             string _idstring = null;

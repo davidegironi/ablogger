@@ -278,6 +278,7 @@
             this.dateTimePicker_search_datefrom.Size = new System.Drawing.Size(100, 20);
             this.dateTimePicker_search_datefrom.TabIndex = 8;
             this.dateTimePicker_search_datefrom.ValueChanged += new System.EventHandler(this.dateTimePicker_search_datefrom_ValueChanged);
+            this.dateTimePicker_search_datefrom.Leave += new System.EventHandler(this.dateTimePicker_search_datefrom_Leave);
             // 
             // label3
             // 
@@ -297,6 +298,7 @@
             this.dateTimePicker_search_dateto.Size = new System.Drawing.Size(100, 20);
             this.dateTimePicker_search_dateto.TabIndex = 9;
             this.dateTimePicker_search_dateto.ValueChanged += new System.EventHandler(this.dateTimePicker_search_dateto_ValueChanged);
+            this.dateTimePicker_search_dateto.Leave += new System.EventHandler(this.dateTimePicker_search_dateto_Leave);
             // 
             // button_load
             // 
