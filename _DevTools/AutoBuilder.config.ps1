@@ -6,7 +6,7 @@ $solutionName = "ABLogger"
 $versionMajor = "1"
 $versionMinor = "1"
 $versionBuild = GetVersionBuild
-$versionRevision = "5"
+$versionRevision = "6"
 #build version number
 $assemblyVersion = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
 $fileVersion = $assemblyVersion
@@ -38,52 +38,11 @@ $builds = @(
 		#msbuild optionals contants
 		Constants = "";
 		#projects to exclude from the release binary package
-		ReleaseBinExcludeProjects = @(
-			@{
-				Name = "ABLoggerEvents.SpeedTest";
-			},
-			@{
-				Name = "ABLoggerEvents.Test";
-			},
-			@{
-				Name = "ABLoggerEvents.TestConsole";
-			},
-			@{
-				Name = "ABLoggerSQL.SpeedTest";
-			},
-			@{
-				Name = "ABLoggerSQL.Test";
-			},
-			@{
-				Name = "ABLoggerSQL.TestConsole";
-			}
-			@{
-				Name = "ABLoggerSQLEntityUI.Debug";
-			},
-			@{
-				Name = "ABLoggerSQLEntity.Test";
-			},
-			@{
-				Name = "ABLoggerSQLEntity.TestConsole";
-			}
-		);
+		ReleaseBinExcludeProjects = @();
 		#files to include in the release binary package
 		ReleaseBinIncludeFiles = @();
 		#unit tests to run
-		Tests = @(
-			@{
-				Name = "ABLoggerEvents.Test";
-				TestDll = "ABLoggerEvents.Test.dll"
-			},
-			@{
-				Name = "ABLoggerSQL.Test";
-				TestDll = "ABLoggerSQL.Test.dll"
-			},
-			@{
-				Name = "ABLoggerSQLEntity.Test";
-				TestDll = "ABLoggerSQLEntity.Test.dll"
-			}
-		);
+		Tests = @();
 		#commands to run before packaging of the release source
 		ReleaseSrcCmd = @(
 			@{
