@@ -97,21 +97,6 @@ namespace AB.Logger.Manager
                 dateTimePicker_search_datefrom.Value = dateTimePicker_search_dateto.Value.Date.AddDays(-MaxDaysSearch).Date;
         }
 
-        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            loggerSQLBindingSource.Filter = advancedDataGridView_main.FilterString;
-        }
-
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
-        {
-            loggerSQLBindingSource.Sort = advancedDataGridView_main.SortString;
-        }
-
         private void button_load_Click(object sender, EventArgs e)
         {
             IEnumerable<LoggerSQL> loggersqlview = loggersql.GetLogs(r =>
