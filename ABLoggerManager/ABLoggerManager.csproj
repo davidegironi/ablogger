@@ -71,8 +71,9 @@
     <Reference Include="ABUIGHF">
       <HintPath>..\packages\Ext\ABUIGHF\ABUIGHF.dll</HintPath>
     </Reference>
-    <Reference Include="AdvancedDataGridView">
-      <HintPath>..\packages\Ext\AdvancedDataGridView\AdvancedDataGridView.dll</HintPath>
+    <Reference Include="AdvancedDataGridView, Version=1.1.22225.1, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\DG.AdvancedDataGridView.1.1.22225.1\lib\net40\AdvancedDataGridView.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="DnsClient, Version=1.0.7.0, Culture=neutral, PublicKeyToken=4574bb5573c51424, processorArchitecture=MSIL">
       <HintPath>..\packages\DnsClient.1.0.7\lib\net45\DnsClient.dll</HintPath>
