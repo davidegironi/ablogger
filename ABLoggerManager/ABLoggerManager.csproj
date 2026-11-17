@@ -71,7 +71,7 @@
     <PackageReference Include="AvioBrain.LoggerEvents" Version="1.2.32305.3" />
     <PackageReference Include="AvioBrain.UIGHF" Version="1.3.32309.1" />
     <PackageReference Include="AvioBrain.UserLoginFaker" Version="1.3.32309.1" />
-    <PackageReference Include="DG.AdvancedDataGridView" Version="1.1.25411.9" />
+    <PackageReference Include="DG.AdvancedDataGridView" Version="1.2.32219.20" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.configuration" />
