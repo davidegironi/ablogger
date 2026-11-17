@@ -12,7 +12,11 @@ using System.IO;
 
 namespace AB.Logger.Service
 {
+#if NETFRAMEWORK
     public class ServiceWorker
+#else
+    public class ServiceWorker : AB.Service.ABServiceBase
+#endif
     {
         private readonly log4net.ILog log = null;
 
@@ -46,6 +50,10 @@ namespace AB.Logger.Service
             Directory.SetCurrentDirectory(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location));
             log4net.Config.XmlConfigurator.Configure(new FileInfo("Config.log4net"));
             log = log4net.LogManager.GetLogger("MainLogger");
+
+#if !NETFRAMEWORK
+            ServiceManager = new AB.Service.ABServiceManager(60, Do);
+#endif
 
             loggerEventsConnectionString = ConfigurationManager.AppSettings["loggerEventsConnectionString"];
             loggerSQLConnectionString = ConfigurationManager.AppSettings["loggerSQLConnectionString"];
