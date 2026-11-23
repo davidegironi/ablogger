@@ -79,28 +79,28 @@ namespace AB.Logger.Service
         {
             log.Info("starting...");
 
-            if (loggerEventsPurgeNextOccurrence < DateTime.Now || loggerEventsPurgeNextOccurrence == null)
+            if (loggerEventsPurgeNextOccurrence < DateTime.Now)
             {
                 CrontabSchedule c = CrontabSchedule.Parse(loggerEventsPurgeCronTab);
                 loggerEventsPurgeNextOccurrence = c.GetNextOccurrence(DateTime.Now, DateTime.Now.AddYears(1));
                 LoggerEventsPurge();
             }
 
-            if (loggerSQLPurgeNextOccurrence < DateTime.Now || loggerSQLPurgeNextOccurrence == null)
+            if (loggerSQLPurgeNextOccurrence < DateTime.Now)
             {
                 CrontabSchedule c = CrontabSchedule.Parse(loggerSQLPurgeCronTab);
                 loggerSQLPurgeNextOccurrence = c.GetNextOccurrence(DateTime.Now, DateTime.Now.AddYears(1));
                 LoggerSQLPurge();
             }
 
-            if (loggerEventsPurgeFullNextOccurrence < DateTime.Now || loggerEventsPurgeFullNextOccurrence == null)
+            if (loggerEventsPurgeFullNextOccurrence < DateTime.Now)
             {
                 CrontabSchedule c = CrontabSchedule.Parse(loggerEventsPurgeFullCronTab);
                 loggerEventsPurgeFullNextOccurrence = c.GetNextOccurrence(DateTime.Now, DateTime.Now.AddYears(1));
                 LoggerEventsPurgeFull();
             }
 
-            if (loggerSQLPurgeFullNextOccurrence < DateTime.Now || loggerSQLPurgeFullNextOccurrence == null)
+            if (loggerSQLPurgeFullNextOccurrence < DateTime.Now)
             {
                 CrontabSchedule c = CrontabSchedule.Parse(loggerSQLPurgeFullCronTab);
                 loggerSQLPurgeFullNextOccurrence = c.GetNextOccurrence(DateTime.Now, DateTime.Now.AddYears(1));
