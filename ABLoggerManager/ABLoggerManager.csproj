@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
+<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
   <PropertyGroup>
     <TargetFrameworks>net472;netcoreapp3.1;net8.0-windows</TargetFrameworks>
     <RootNamespace>AB.Logger.Manager</RootNamespace>
@@ -6,9 +6,9 @@
     <UseWindowsForms>true</UseWindowsForms>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
-    <Version>1.2.32323.1</Version>
-    <AssemblyVersion>1.2.32323.1</AssemblyVersion>
-    <FileVersion>1.2.32323.1</FileVersion>
+    <Version>1.2.32324.1</Version>
+    <AssemblyVersion>1.2.32324.1</AssemblyVersion>
+    <FileVersion>1.2.32324.1</FileVersion>
     <Title>Logger View</Title>
     <Product>Logger View</Product>
     <Authors>Davide Gironi</Authors>
@@ -17,7 +17,6 @@
     <ApplicationIcon>Resources\Images\ico_loggui.ico</ApplicationIcon>
     <PostBuildEvent>
       if exist "$(ProjectDir)ABPermissionsImporter.config.Debug.bat" xcopy "$(ProjectDir)ABPermissionsImporter.config.Debug.bat" "$(TargetDir)ABPermissionsImporter.config.bat" /v /y
-      for /F "tokens=1* delims=" %25%25f in ('type "$(ProjectDir)..\..\ABUserLoginPack\ABUserLoginPack\$(OutDir)\ABUserLogin.txt"') do xcopy "$(ProjectDir)..\..\ABUserLoginPack\ABUserLoginPack\$(OutDir)%25%25f" "$(TargetDir)" /i /y
     </PostBuildEvent>
   </PropertyGroup>
   <ItemGroup>
