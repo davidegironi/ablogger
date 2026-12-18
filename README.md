@@ -1,7 +1,7 @@
 About
 ===
 
-**ABLogger** is a module that helpes management of logs in .NET.
+**ABLogger** bundles services and tools for collecting and reviewing application and SQL logs.
 
 ## Development
 
