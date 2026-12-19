@@ -5,7 +5,7 @@ This is an inventory aid, not a legal review or a check for newer package versio
 NuGet license metadata is a starting point only. Confirm applicable license and NOTICE obligations before distribution.
 Existing license text files under `License/Third-Party` are not modified by this script.
 
-Projects scanned: 2. Package/version entries: 217.
+Projects scanned: 2. Package/version entries: 215.
 Package inventory fallback: restored project.assets.json was used for ABLoggerManager.csproj because dotnet list package could not read those projects.
 
 | Package | Version | Dependency type | Target framework(s) | Project(s) | NuGet license metadata | Review status |
@@ -15,17 +15,17 @@ Package inventory fallback: restored project.assets.json was used for ABLoggerMa
 | AvioBrain.DataModel | 1.2.32305.1 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABLoggerManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
 | AvioBrain.License | 1.2.32306.1 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABLoggerManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
 | AvioBrain.LoggerEvents | 1.2.32305.3 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABLoggerManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.LoggerEvents | 1.2.32417.3 | Direct | net472, net8.0, netcoreapp3.1 | ABLoggerSer.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.LoggerEvents | 1.2.32418.3 | Direct | net472, net8.0, netcoreapp3.1 | ABLoggerSer.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
 | AvioBrain.LoggerSQL | 1.2.32305.3 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABLoggerManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.LoggerSQL | 1.2.32417.3 | Direct | net472, net8.0, netcoreapp3.1 | ABLoggerSer.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.LoggerSQL | 1.2.32418.3 | Direct | net472, net8.0, netcoreapp3.1 | ABLoggerSer.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
 | AvioBrain.LoggerSQLEntity | 1.2.32305.3 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABLoggerManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
 | AvioBrain.LoggerSQLEntityUI | 1.2.32305.3 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABLoggerManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
 | AvioBrain.PermissionsClient | 1.3.32306.1 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABLoggerManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.Service | 1.2.32417.1 | Direct | net472, net8.0, netcoreapp3.1 | ABLoggerSer.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.Service | 1.2.32418.1 | Direct | net472, net8.0, netcoreapp3.1 | ABLoggerSer.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
 | AvioBrain.SettingsClient | 1.2.32306.1 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABLoggerManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
 | AvioBrain.UIGHF | 1.3.32418.1 | Direct | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABLoggerManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.UserLoginFaker | 1.3.32417.1 | Direct | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABLoggerManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.UserLoginInterface | 1.3.32417.1 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABLoggerManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.UserLoginFaker | 1.3.32418.1 | Direct | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABLoggerManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.UserLoginInterface | 1.3.32418.1 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABLoggerManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
 | AWSSDK.Core | 3.7.100.14 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net472, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | http://aws.amazon.com/apache2.0/ | URL only; manual review required |
 | AWSSDK.SecurityToken | 3.7.100.14 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net472, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | http://aws.amazon.com/apache2.0/ | URL only; manual review required |
 | Azure.Core | 1.38.0 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
@@ -35,7 +35,7 @@ Package inventory fallback: restored project.assets.json was used for ABLoggerMa
 | DG.AdvancedDataGridView | 1.2.32219.20 | Direct | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABLoggerManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
 | DnsClient | 1.6.1 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net472, net8.0, net8.0-windows7.0, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | Apache-2.0 | NuGet expression; verify package terms |
 | EntityFramework | 6.5.2 | Transitive | .NETFramework,Version=v4.7.2 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
-| log4net | 3.5.0 | Direct | net472, net8.0, netcoreapp3.1 | ABLoggerSer.csproj | Apache-2.0 | NuGet expression; verify package terms |
+| log4net | 3.6.0 | Direct | net472, net8.0, netcoreapp3.1 | ABLoggerSer.csproj | Apache-2.0 | NuGet expression; verify package terms |
 | Microsoft.Bcl.AsyncInterfaces | 1.0.0 | Transitive | .NETCoreApp,Version=v3.1, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
 | Microsoft.Bcl.AsyncInterfaces | 1.1.1 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Bcl.AsyncInterfaces | 5.0.0 | Transitive | .NETFramework,Version=v4.7.2, net472 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
@@ -62,29 +62,27 @@ Package inventory fallback: restored project.assets.json was used for ABLoggerMa
 | Microsoft.Extensions.Configuration.Abstractions | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Configuration.Abstractions | 8.0.0 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Configuration.Binder | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Configuration.Binder | 8.0.2 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Configuration.Binder | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Configuration.CommandLine | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Configuration.CommandLine | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Configuration.EnvironmentVariables | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Configuration.EnvironmentVariables | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Configuration.FileExtensions | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Configuration.FileExtensions | 8.0.1 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Configuration.FileExtensions | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Configuration.Json | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Configuration.Json | 8.0.1 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Configuration.Json | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Configuration.UserSecrets | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Configuration.UserSecrets | 8.0.1 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Configuration.UserSecrets | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Configuration | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Configuration | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.DependencyInjection.Abstractions | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.DependencyInjection.Abstractions | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.DependencyInjection.Abstractions | 8.0.0 | Transitive | net8.0-windows7.0 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.DependencyInjection.Abstractions | 8.0.2 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.DependencyInjection.Abstractions | 8.0.0 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.DependencyInjection | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.DependencyInjection | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.DependencyInjection | 8.0.0 | Transitive | net8.0-windows7.0 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.DependencyInjection | 8.0.1 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Diagnostics.Abstractions | 8.0.1 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Diagnostics | 8.0.1 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.DependencyInjection | 8.0.0 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Diagnostics.Abstractions | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Diagnostics | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.FileProviders.Abstractions | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.FileProviders.Abstractions | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.FileProviders.Physical | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
@@ -92,36 +90,33 @@ Package inventory fallback: restored project.assets.json was used for ABLoggerMa
 | Microsoft.Extensions.FileSystemGlobbing | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.FileSystemGlobbing | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Hosting.Abstractions | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Hosting.Abstractions | 8.0.1 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Hosting.Abstractions | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Hosting.WindowsServices | 6.0.0 | Direct | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Hosting.WindowsServices | 8.0.1 | Direct | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Hosting.WindowsServices | 8.0.0 | Direct | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Hosting | 6.0.0 | Direct | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Hosting | 8.0.1 | Direct | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Hosting | 8.0.0 | Direct | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Logging.Abstractions | 2.0.0 | Transitive | .NETFramework,Version=v4.7.2, net472 | ABLoggerManager.csproj, ABLoggerSer.csproj | https://raw.githubusercontent.com/aspnet/Home/2.0.0/LICENSE.txt | URL only; manual review required |
 | Microsoft.Extensions.Logging.Abstractions | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Logging.Abstractions | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Logging.Abstractions | 8.0.0 | Transitive | net8.0-windows7.0 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Logging.Abstractions | 8.0.2 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Logging.Abstractions | 8.0.0 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Logging.Configuration | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Logging.Configuration | 8.0.1 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Logging.Configuration | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Logging.Console | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Logging.Console | 8.0.1 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Logging.Console | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Logging.Debug | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Logging.Debug | 8.0.1 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Logging.Debug | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Logging.EventLog | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Logging.EventLog | 8.0.1 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Logging.EventLog | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Logging.EventSource | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Logging.EventSource | 8.0.1 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Logging.EventSource | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Logging | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Logging | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Logging | 8.0.0 | Transitive | net8.0-windows7.0 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Logging | 8.0.1 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Logging | 8.0.0 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Options.ConfigurationExtensions | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Options.ConfigurationExtensions | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Options | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Options | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Options | 8.0.0 | Transitive | net8.0-windows7.0 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Extensions.Options | 8.0.2 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Extensions.Options | 8.0.0 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Primitives | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Primitives | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Primitives | 8.0.0 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
@@ -143,6 +138,7 @@ Package inventory fallback: restored project.assets.json was used for ABLoggerMa
 | Microsoft.NETCore.Platforms | 3.1.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.NETCore.Platforms | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1, net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.NETCore.Targets | 1.1.0 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
+| Microsoft.NETFramework.ReferenceAssemblies.net35 | 1.0.3 | Transitive | net472 | ABLoggerSer.csproj | https://github.com/Microsoft/dotnet/blob/master/LICENSE | URL only; manual review required |
 | Microsoft.SqlServer.Server | 1.0.0 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Win32.Registry | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net472, net8.0, net8.0-windows7.0, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Win32.SystemEvents | 6.0.0 | Transitive | .NETCoreApp,Version=v3.1, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
@@ -154,7 +150,7 @@ Package inventory fallback: restored project.assets.json was used for ABLoggerMa
 | MongoDB.Driver | 2.30.0 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net472, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | Apache-2.0 | NuGet expression; verify package terms |
 | MongoDB.Driver | 3.12.0 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | Apache-2.0 | NuGet expression; verify package terms |
 | MongoDB.Libmongocrypt | 1.12.0 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net472, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | Package license file: License.txt | License file found in NuGet cache; not copied |
-| NCrontab | 3.3.1 | Direct | net472, net8.0, netcoreapp3.1 | ABLoggerSer.csproj | Package license file: COPYING.txt | License file found in NuGet cache; not copied |
+| NCrontab | 3.4.0 | Direct | net472, net8.0, netcoreapp3.1 | ABLoggerSer.csproj | Package license file: COPYING.txt | License file found in NuGet cache; not copied |
 | runtime.native.System.Data.SqlClient.sni | 4.7.0 | Transitive | .NETCoreApp,Version=v3.1, net8.0-windows7.0 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
 | runtime.win-arm64.runtime.native.System.Data.SqlClient.sni | 4.4.0 | Transitive | .NETCoreApp,Version=v3.1, net8.0-windows7.0 | ABLoggerManager.csproj | Not found in local NuGet metadata | Manual review required |
 | runtime.win-x64.runtime.native.System.Data.SqlClient.sni | 4.4.0 | Transitive | .NETCoreApp,Version=v3.1, net8.0-windows7.0 | ABLoggerManager.csproj | Not found in local NuGet metadata | Manual review required |
@@ -170,15 +166,15 @@ Package inventory fallback: restored project.assets.json was used for ABLoggerMa
 | System.CodeDom | 8.0.0 | Transitive | net8.0-windows7.0 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
 | System.Collections.Immutable | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
 | System.ComponentModel.Annotations | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
-| System.Configuration.ConfigurationManager | 6.0.0 | Direct | .NETCoreApp,Version=v3.1, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| System.Configuration.ConfigurationManager | 8.0.0 | Direct | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| System.Configuration.ConfigurationManager | 6.0.1 | Direct | .NETCoreApp,Version=v3.1, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| System.Configuration.ConfigurationManager | 8.0.1 | Direct | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | System.Data.SqlClient | 4.8.6 | Transitive | .NETCoreApp,Version=v3.1, net8.0-windows7.0 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
 | System.Diagnostics.DiagnosticSource | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
 | System.Diagnostics.DiagnosticSource | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| System.Diagnostics.DiagnosticSource | 6.0.1 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| System.Diagnostics.DiagnosticSource | 6.0.1 | Transitive | net8.0-windows7.0 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
+| System.Diagnostics.DiagnosticSource | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | System.Diagnostics.EventLog | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| System.Diagnostics.EventLog | 8.0.0 | Transitive | net8.0-windows7.0 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
-| System.Diagnostics.EventLog | 8.0.1 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| System.Diagnostics.EventLog | 8.0.1 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | System.Drawing.Common | 6.0.0 | Transitive | .NETCoreApp,Version=v3.1, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | System.Drawing.Common | 8.0.0 | Transitive | net8.0-windows7.0 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
 | System.Formats.Asn1 | 6.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
@@ -193,8 +189,8 @@ Package inventory fallback: restored project.assets.json was used for ABLoggerMa
 | System.Numerics.Vectors | 4.5.0 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net472, net8.0, net8.0-windows7.0, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
 | System.Runtime.Caching | 4.7.0 | Transitive | .NETCoreApp,Version=v3.1, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | System.Runtime.Caching | 8.0.0 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| System.Runtime.CompilerServices.Unsafe | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net472 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| System.Runtime.CompilerServices.Unsafe | 6.0.0 | Transitive | net8.0, net8.0-windows7.0, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| System.Runtime.CompilerServices.Unsafe | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net472, net8.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| System.Runtime.CompilerServices.Unsafe | 6.0.0 | Transitive | net8.0-windows7.0, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | System.Runtime.InteropServices.RuntimeInformation | 4.3.0 | Transitive | .NETFramework,Version=v4.7.2, net472 | ABLoggerManager.csproj, ABLoggerSer.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
 | System.Runtime | 4.3.0 | Transitive | .NETFramework,Version=v4.7.2, net472, net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
 | System.Security.AccessControl | 5.0.0 | Transitive | net472, net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
@@ -214,15 +210,17 @@ Package inventory fallback: restored project.assets.json was used for ABLoggerMa
 | System.Security.Permissions | 6.0.0 | Transitive | .NETCoreApp,Version=v3.1, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | System.Security.Principal.Windows | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net472, net8.0, net8.0-windows7.0, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | System.ServiceProcess.ServiceController | 6.0.0 | Direct | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
-| System.ServiceProcess.ServiceController | 8.0.1 | Direct | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| System.ServiceProcess.ServiceController | 8.0.0 | Direct | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | System.Text.Encoding.CodePages | 4.7.0 | Transitive | .NETCoreApp,Version=v3.1, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | System.Text.Encoding.CodePages | 5.0.0 | Transitive | .NETFramework,Version=v4.7.2, net472 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | System.Text.Encoding | 4.3.0 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
-| System.Text.Encodings.Web | 4.7.2 | Transitive | .NETCoreApp,Version=v3.1, net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| System.Text.Encodings.Web | 4.7.2 | Transitive | .NETCoreApp,Version=v3.1, net8.0-windows7.0 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
 | System.Text.Encodings.Web | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| System.Text.Encodings.Web | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | System.Text.Json | 4.6.0 | Transitive | .NETCoreApp,Version=v3.1 | ABLoggerManager.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
-| System.Text.Json | 4.7.2 | Transitive | net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| System.Text.Json | 4.7.2 | Transitive | net8.0-windows7.0 | ABLoggerManager.csproj | MIT | NuGet expression; verify package terms |
 | System.Text.Json | 6.0.0 | Transitive | netcoreapp3.1 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
+| System.Text.Json | 8.0.0 | Transitive | net8.0 | ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
 | System.Threading.Tasks.Extensions | 4.5.2 | Transitive | .NETCoreApp,Version=v3.1, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
 | System.Threading.Tasks.Extensions | 4.5.4 | Transitive | .NETFramework,Version=v4.7.2, net472, net8.0, net8.0-windows7.0 | ABLoggerManager.csproj, ABLoggerSer.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
 | System.Windows.Extensions | 6.0.0 | Transitive | .NETCoreApp,Version=v3.1, netcoreapp3.1 | ABLoggerManager.csproj, ABLoggerSer.csproj | MIT | NuGet expression; verify package terms |
